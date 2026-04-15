@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inside trading-core: Building a Kalshi BTC Volatility Bot | Danny</title>
+  <meta name="description" content="How I built trading-core: a LightGBM + PatchTST Transformer ensemble on live Kraken WebSocket data, deployed with real capital on Kalshi.">
+  <meta property="og:title" content="Inside trading-core: Building a Kalshi BTC Volatility Bot">
+  <meta property="og:description" content="How I built a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data, deployed with real capital on Kalshi.">
+  <meta property="og:url" content="https://danielsilvaperez.com/blog/trading-core.html">
+  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="site-nav visible">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">DSP</a>
+      <div class="nav-links">
+        <a href="../index.html#projects" class="nav-link">PROJECTS</a>
+        <a href="../index.html#about" class="nav-link">ABOUT</a>
+        <a href="../blog.html" class="nav-link">BLOG</a>
+        <a href="../index.html#contact" class="nav-link">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <div class="post-container">
+    <a href="../blog.html" class="post-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      BACK TO BLOG
+    </a>
+
+    <header class="post-header">
+      <span class="post-tag">TRADING</span>
+      <h1 class="post-title">Inside trading-core: Building a Kalshi BTC Volatility Bot</h1>
+      <div class="post-meta">
+        <span>March 18, 2026</span>
+        <span>9 min read</span>
+      </div>
+    </header>
+
+    <article class="post-body">
+      <p>
+        Kalshi is a regulated prediction market. You're not trading BTC itself — you're trading binary contracts
+        on whether BTC closes above or below a specified level within a given window. Most participants treat these
+        like sports bets. I treat them like a structured volatility product with extractable edge.
+      </p>
+      <p>
+        The key insight: forecasting volatility is a different problem than forecasting price. A directional model
+        asks "will BTC go up or down?" A volatility model asks "will BTC move more than X% in the next N hours?"
+        The second question has more stable signal. Markets are less efficient at pricing volatility events than
+        directional bets, and the asymmetry in contract payoffs creates exploitable opportunities.
+      </p>
+      <p>
+        This is what <strong>trading-core</strong> is built around.
+      </p>
+
+      <h2>The Data Pipeline</h2>
+      <p>
+        You need two data streams running in parallel: Kalshi's orderbook and Kraken's OHLCV feed.
+      </p>
+      <p>
+        Kalshi exposes a WebSocket API for real-time orderbook updates. Each tick carries best bid, best ask,
+        last price, and volume on both sides. The relevant signal here is order flow imbalance — when the buy
+        side consistently dominates at the ask, someone informed is positioning.
+      </p>
+      <p>
+        Kraken's WebSocket provides tick-level OHLCV for BTC/USD. I subscribe to both the 1-minute and
+        5-minute channels. The raw feed looks like this:
+      </p>
+
+      <div class="code-block"><span class="code-comment">// Kraken WS subscription</span>
+{
+  <span class="code-string">"event"</span>: <span class="code-string">"subscribe"</span>,
+  <span class="code-string">"pair"</span>: [<span class="code-string">"XBT/USD"</span>],
+  <span class="code-string">"subscription"</span>: {
+    <span class="code-string">"name"</span>: <span class="code-string">"ohlc"</span>,
+    <span class="code-string">"interval"</span>: <span class="code-keyword">1</span>   <span class="code-comment">// 1-min candles</span>
+  }
+}</div>
+
+      <p>
+        The first engineering problem: WebSocket connections drop. Kraken will silently disconnect under load.
+        The fix is a reconnection manager that tracks last heartbeat timestamp and reconnects with exponential
+        backoff. If you miss candles during reconnection, you backfill via the REST API before resuming
+        live subscriptions. Never assume the stream is healthy.
+      </p>
+
+      <h2>Feature Engineering for LightGBM</h2>
+      <p>
+        LightGBM needs tabular features. I compute these in a rolling window over the incoming OHLCV stream:
+      </p>
+      <ul>
+        <li><strong>Realised volatility</strong> — Parkinson estimator over 5m, 15m, and 1h windows. More
+          efficient than close-to-close vol because it uses high/low information.</li>
+        <li><strong>Return momentum</strong> — signed 5m and 15m price returns, and their ratio (momentum
+          persistence).</li>
+        <li><strong>Volume Z-score</strong> — current volume normalised against the rolling 20-period mean
+          and std. Volume spikes precede volatility spikes.</li>
+        <li><strong>Order flow imbalance</strong> — from the Kalshi orderbook: (bid_size - ask_size) /
+          (bid_size + ask_size). Values near ±1 signal strong directional conviction.</li>
+        <li><strong>Time features</strong> — hour of day, day of week, encoded cyclically with sin/cos.
+          BTC volatility has strong intraday seasonality around US market open and London overlap.</li>
+      </ul>
+
+      <div class="post-callout">
+        <strong>Why Parkinson vol?</strong> Close-to-close volatility wastes information. The Parkinson
+        estimator uses (ln(H/L))² / (4 ln 2) to incorporate the high-low range, making it 5x more
+        efficient for i.i.d. log-normal prices. For short windows on crypto, this matters.
+      </div>
+
+      <p>
+        LightGBM trains in minutes, handles missing data gracefully, and produces well-calibrated probability
+        estimates with <code>objective: binary</code> + <code>is_unbalance: true</code>. It's the right tool
+        for this feature set.
+      </p>
+
+      <h2>PatchTST: The Transformer Component</h2>
+      <p>
+        LightGBM is good at cross-sectional patterns but captures temporal structure only indirectly through
+        lagged features. PatchTST — <em>Patch Time Series Transformer</em> — addresses this directly.
+      </p>
+      <p>
+        The key idea: instead of feeding the transformer one timestep at a time, you divide the sequence into
+        non-overlapping patches (like ViT does for image patches) and apply attention over those patches. This
+        dramatically reduces the effective sequence length and lets the model capture long-range dependencies
+        that lagged features would miss.
+      </p>
+
+      <div class="code-block"><span class="code-comment"># Patch sequence construction</span>
+<span class="code-keyword">def</span> <span class="code-fn">patchify</span>(x, patch_len=16, stride=8):
+    <span class="code-comment"># x: [batch, seq_len, features]</span>
+    n_patches = (x.shape[1] - patch_len) // stride + 1
+    patches = torch.stack([
+        x[:, i*stride : i*stride + patch_len, :]
+        <span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(n_patches)
+    ], dim=1)
+    <span class="code-comment"># patches: [batch, n_patches, patch_len * features]</span>
+    <span class="code-keyword">return</span> patches.flatten(2)</div>
+
+      <p>
+        I train PatchTST on 60-candle sequences (1 hour of 1-min data) predicting a binary volatility event
+        label. The model outputs a probability independently for each channel (price, volume, order flow) and
+        they're averaged in the output head.
+      </p>
+
+      <h2>Ensemble and Position Sizing</h2>
+      <p>
+        At inference time, LightGBM and PatchTST each produce a probability estimate for the volatility event.
+        I combine them with a learned weighted average, where weights are calibrated on a held-out validation
+        set using isotonic regression. Typically the weights end up around 0.55 LightGBM / 0.45 PatchTST,
+        though this shifts during high-regime-change periods.
+      </p>
+      <p>
+        Position sizing uses the Kelly criterion:
+      </p>
+
+      <div class="code-block"><span class="code-comment">// Kelly fraction</span>
+<span class="code-keyword">const</span> kelly = (b * p - q) / b;
+<span class="code-comment">// b = net odds (contract payout ratio)</span>
+<span class="code-comment">// p = model's estimated P(win)</span>
+<span class="code-comment">// q = 1 - p</span>
+
+<span class="code-comment">// Use fractional Kelly (0.25x) to account for model uncertainty</span>
+<span class="code-keyword">const</span> position = bankroll * kelly * <span class="code-keyword">0.25</span>;</div>
+
+      <p>
+        Full Kelly is theoretically optimal but practically suicidal when your model is wrong. 0.25x Kelly
+        gives up some expected growth in exchange for dramatically lower drawdowns. With a real capital
+        account, surviving a bad week matters more than maximising a good one.
+      </p>
+
+      <h2>What Breaks in Production</h2>
+      <p>
+        The gap between a backtest and a live system is the gap between theory and grief. Here's what I
+        encountered that no test suite caught:
+      </p>
+      <ul>
+        <li><strong>Stale orderbook state.</strong> If the Kalshi WS lags even 200ms, your order flow
+          imbalance feature is wrong. Add a staleness check before inference — if the last orderbook update
+          is older than 500ms, skip the trade.</li>
+        <li><strong>Kalshi API rate limits.</strong> The order submission endpoint throttles at 10 req/s.
+          Under fast market conditions you'll hit this and miss entries. Queue submissions with a rate
+          limiter, don't fire-and-forget.</li>
+        <li><strong>Model drift.</strong> BTC volatility regimes change. A model trained on a low-vol
+          period will underfit during a high-vol regime change. I retrain weekly on a rolling 90-day window
+          and monitor calibration error daily.</li>
+        <li><strong>The TypeScript async trap.</strong> Race conditions in async position management are
+          hard to reproduce. Use a single async queue for all order mutations — never let two concurrent
+          paths touch the same position state.</li>
+      </ul>
+
+      <div class="post-callout">
+        <strong>The most important lesson:</strong> live trading is a distributed systems problem disguised
+        as a machine learning problem. The model is 30% of the work. The operational infrastructure is 70%.
+      </div>
+
+      <div class="post-footer">
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+          trading-core is open source
+        </span>
+        <a href="https://github.com/danielsilvaperez/trading-core" class="post-gh-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          VIEW ON GITHUB
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+  </footer>
+
+  <script src="../blog.js"></script>
+</body>
+</html>

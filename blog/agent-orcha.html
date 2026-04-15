@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orchestrating Four AI Agents: Building agent-orcha and The Council | Danny</title>
+  <meta name="description" content="How I built agent-orcha — a parallel multi-agent CLI that dispatches tasks across Codex, Claude, Gemini, and Kimi — and The Council, a shared-context coding roundtable.">
+  <meta property="og:title" content="Orchestrating Four AI Agents: Building agent-orcha and The Council">
+  <meta property="og:description" content="How I built agent-orcha — a parallel multi-agent CLI — and The Council, a shared-context coding roundtable where four LLMs debate and synthesise.">
+  <meta property="og:url" content="https://danielsilvaperez.com/blog/agent-orcha.html">
+  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="site-nav visible">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">DSP</a>
+      <div class="nav-links">
+        <a href="../index.html#projects" class="nav-link">PROJECTS</a>
+        <a href="../index.html#about" class="nav-link">ABOUT</a>
+        <a href="../blog.html" class="nav-link">BLOG</a>
+        <a href="../index.html#contact" class="nav-link">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <div class="post-container">
+    <a href="../blog.html" class="post-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      BACK TO BLOG
+    </a>
+
+    <header class="post-header">
+      <span class="post-tag">AI AGENTS</span>
+      <h1 class="post-title">Orchestrating Four AI Agents: Building agent-orcha and The Council</h1>
+      <div class="post-meta">
+        <span>January 12, 2026</span>
+        <span>8 min read</span>
+      </div>
+    </header>
+
+    <article class="post-body">
+      <p>
+        Every LLM has a different failure mode. Claude reasons carefully but sometimes over-hedges. Codex
+        writes tight code but misses architectural concerns. Gemini synthesises well but occasionally
+        hallucinates specifics. Kimi holds long context but can lose coherence on multi-step reasoning.
+      </p>
+      <p>
+        The natural question: what happens if you run all four in parallel and let them disagree? That's
+        the premise behind <strong>agent-orcha</strong> and <strong>the-council</strong>.
+      </p>
+
+      <h2>Why Multi-Agent Isn't Just Marketing</h2>
+      <p>
+        Single-model workflows have a structural problem: the model that generates an answer is the same
+        model that evaluates it. Self-critique in LLMs is notoriously weak — models tend to defend their
+        own outputs rather than genuinely interrogate them. You can prompt your way around this partially,
+        but you're still working within the probability distribution of a single model family.
+      </p>
+      <p>
+        Different models are trained on different data, with different RLHF objectives and different
+        strengths. Their disagreements are signal, not noise. When Claude and Codex produce different
+        approaches to the same problem, the tension between those approaches often contains the insight
+        that neither would surface alone.
+      </p>
+
+      <h2>agent-orcha: Parallel Dispatch</h2>
+      <p>
+        The architecture of agent-orcha is deliberately simple. It's a CLI that takes a task description,
+        spawns N processes (one per model), collects their outputs, and presents them side by side.
+      </p>
+
+      <div class="code-block"><span class="code-comment">// Simplified parallel dispatch</span>
+<span class="code-keyword">async function</span> <span class="code-fn">dispatch</span>(task: string, models: Model[]) {
+  <span class="code-keyword">const</span> results = <span class="code-keyword">await</span> Promise.allSettled(
+    models.map(model =>
+      model.complete(buildPrompt(task, model.systemContext))
+    )
+  );
+
+  <span class="code-keyword">return</span> results.map((r, i) => ({
+    model: models[i].name,
+    output: r.status === <span class="code-string">'fulfilled'</span> ? r.value : null,
+    error:  r.status === <span class="code-string">'rejected'</span>  ? r.reason : null,
+  }));
+}</div>
+
+      <p>
+        <code>Promise.allSettled</code> is important here — not <code>Promise.all</code>. If Gemini's
+        API rate-limits, you still want Claude's and Codex's outputs. Partial results are almost always
+        more useful than no results.
+      </p>
+      <p>
+        Each model gets a system context tuned to its strengths. Codex gets a code-focused preamble.
+        Claude gets a reasoning-focused one. Gemini gets instructions to prioritise synthesis and breadth.
+        Kimi gets the full context window hint. The same task, shaped differently for each recipient.
+      </p>
+
+      <h2>Handling Divergence</h2>
+      <p>
+        When models disagree significantly, agent-orcha surfaces the disagreement explicitly rather than
+        silently picking a winner. A simple divergence score:
+      </p>
+
+      <div class="code-block"><span class="code-keyword">function</span> <span class="code-fn">divergenceScore</span>(outputs: string[]): number {
+  <span class="code-comment">// Pairwise ROUGE-L similarity, averaged</span>
+  <span class="code-keyword">const</span> pairs = outputs.flatMap((a, i) =>
+    outputs.slice(i + <span class="code-keyword">1</span>).map(b => rougeL(a, b))
+  );
+  <span class="code-keyword">const</span> avgSimilarity = pairs.reduce((s, v) => s + v, <span class="code-keyword">0</span>) / pairs.length;
+  <span class="code-keyword">return</span> <span class="code-keyword">1</span> - avgSimilarity; <span class="code-comment">// 0 = identical, 1 = maximally different</span>
+}</div>
+
+      <p>
+        High divergence (> 0.6) is flagged in the output. This tells you: the problem is ambiguous,
+        and the models are exploring genuinely different solution spaces. That's exactly when you want
+        to read all the outputs carefully rather than just taking the first one.
+      </p>
+
+      <h2>the-council: Shared Context Roundtable</h2>
+      <p>
+        Parallel dispatch works well for independent tasks. But some problems benefit from models seeing
+        each other's work and building on it. That's the-council.
+      </p>
+      <p>
+        The protocol:
+      </p>
+      <ol>
+        <li><strong>Round 0:</strong> All models receive the problem statement and produce an initial response independently.</li>
+        <li><strong>Round 1+:</strong> Each model receives the problem statement <em>plus the previous round's responses from all models</em>. It can agree, disagree, extend, or synthesise.</li>
+        <li><strong>Termination:</strong> After N rounds (typically 2–3), a synthesis model (usually Claude) produces a final answer that integrates the most valuable elements.</li>
+      </ol>
+
+      <div class="code-block"><span class="code-keyword">async function</span> <span class="code-fn">runCouncil</span>(problem: string, rounds: number = <span class="code-keyword">2</span>) {
+  <span class="code-keyword">let</span> context: RoundResult[] = [];
+
+  <span class="code-keyword">for</span> (<span class="code-keyword">let</span> r = <span class="code-keyword">0</span>; r <= rounds; r++) {
+    <span class="code-keyword">const</span> prompt = r === <span class="code-keyword">0</span>
+      ? problem
+      : buildCouncilPrompt(problem, context);
+
+    context.push({
+      round: r,
+      responses: <span class="code-keyword">await</span> dispatch(prompt, COUNCIL_MODELS),
+    });
+  }
+
+  <span class="code-comment">// Final synthesis pass</span>
+  <span class="code-keyword">return</span> synthesizer.complete(
+    buildSynthesisPrompt(problem, context)
+  );
+}</div>
+
+      <div class="post-callout">
+        <strong>Context window management is the hard part.</strong> By round 2, the prompt contains the
+        problem statement plus all previous model outputs. For complex problems, this can approach 50K
+        tokens. You need to summarise prior rounds before appending them, or use a model with a very
+        large context window (Kimi's 128K context window is why it's in the council at all).
+      </div>
+
+      <h2>What I Learned</h2>
+      <p>
+        Three months of using these tools in practice crystallised a few lessons:
+      </p>
+      <ul>
+        <li>
+          <strong>Parallel dispatch beats sequential review.</strong> Asking Claude to review Codex's
+          output is sequential and introduces ordering bias. Running both in parallel eliminates that bias.
+        </li>
+        <li>
+          <strong>Model disagreement is almost always worth investigating.</strong> When models strongly
+          disagree, the disagreement usually points at an ambiguous requirement or a genuine design tradeoff.
+          Make the disagreement visible — don't collapse it.
+        </li>
+        <li>
+          <strong>Cost scales linearly; quality doesn't.</strong> 4× the API calls does not produce 4× the
+          output quality. But for hard problems — architectural decisions, complex debugging, adversarial
+          code review — the ensemble consistently outperforms any single model, usually by finding edge
+          cases that only one model catches.
+        </li>
+        <li>
+          <strong>The synthesis step is critical.</strong> Raw model outputs contain redundancy and
+          contradiction. A good synthesis prompt that explicitly asks the synthesiser to reconcile
+          disagreements and extract the highest-confidence elements from each output is what turns a pile
+          of text into something actionable.
+        </li>
+      </ul>
+
+      <h2>What's Next: The SuperAgent Harness</h2>
+      <p>
+        agent-orcha and the-council solve the "one task, multiple perspectives" problem. The next step is
+        the "many tasks, persistent context" problem. The <strong>SuperAgent harness</strong> extends this
+        into long-horizon autonomous workflows — sandboxed code execution, persistent memory across sessions,
+        skill registries, and subagent delegation where specialized agents handle subtasks and report back
+        to a coordinator.
+      </p>
+      <p>
+        The shift is from "consult multiple experts on one question" to "give a team of agents an open-ended
+        objective and let them figure out the subtasks." That's a qualitatively different problem — and the
+        one I'm working on now.
+      </p>
+
+      <div class="post-footer">
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+          agent-orcha is open source
+        </span>
+        <a href="https://github.com/danielsilvaperez/agent-orcha" class="post-gh-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          VIEW ON GITHUB
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+  </footer>
+
+  <script src="../blog.js"></script>
+</body>
+</html>

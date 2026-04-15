@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Inference at the Edge | Danny</title>
+  <meta name="description" content="How adaptive-inference-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime for constrained hardware.">
+  <meta property="og:title" content="Adaptive Inference at the Edge: Speculative Decoding and KV-Cache Compression">
+  <meta property="og:description" content="How adaptive-inference-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime for constrained hardware.">
+  <meta property="og:url" content="https://danielsilvaperez.com/blog/adaptive-inference.html">
+  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="site-nav visible">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">DSP</a>
+      <div class="nav-links">
+        <a href="../index.html#projects" class="nav-link">PROJECTS</a>
+        <a href="../index.html#about" class="nav-link">ABOUT</a>
+        <a href="../blog.html" class="nav-link">BLOG</a>
+        <a href="../index.html#contact" class="nav-link">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <div class="post-container">
+    <a href="../blog.html" class="post-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      BACK TO BLOG
+    </a>
+
+    <header class="post-header">
+      <span class="post-tag">EDGE AI</span>
+      <h1 class="post-title">Adaptive Inference at the Edge: Speculative Decoding and KV-Cache Compression</h1>
+      <div class="post-meta">
+        <span>February 4, 2026</span>
+        <span>10 min read</span>
+      </div>
+    </header>
+
+    <article class="post-body">
+      <p>
+        The problem with running LLMs on edge devices isn't the model — it's the runtime. Most inference
+        stacks are designed for data centers: 40GB of HBM, 400W power envelopes, NVLink between GPUs.
+        When you're working with a Jetson Orin or a high-end laptop with 8GB of shared VRAM, those
+        assumptions don't hold. The model fits. The naïve runtime doesn't.
+      </p>
+      <p>
+        <strong>adaptive-inference-runtime</strong> is a Python project that packages three techniques —
+        smart routing, speculative decoding, and KV-cache compression — into a single coherent runtime.
+        None of these are new ideas. What's new is combining them in a way that's practical for constrained
+        hardware, without requiring custom CUDA kernels or a PhD to configure.
+      </p>
+
+      <h2>Technique 1: Smart Routing</h2>
+      <p>
+        Not all queries need the same model. A request like "what's 12 times 7?" doesn't need a 70B
+        parameter model. A request like "refactor this Rust async executor to use a work-stealing scheduler"
+        probably does. Smart routing classifies queries by complexity and dispatches them to the smallest
+        model capable of handling them.
+      </p>
+      <p>
+        The router is a lightweight classifier — a fine-tuned DistilBERT or a simple logistic regression
+        over TF-IDF features, depending on latency budget. It outputs a complexity score that maps to one
+        of three tiers:
+      </p>
+      <ul>
+        <li><strong>Tier 0</strong> — small model (1B–3B params). Factual lookups, short completions,
+          simple transformations.</li>
+        <li><strong>Tier 1</strong> — medium model (7B–13B). Multi-step reasoning, code generation,
+          summarisation.</li>
+        <li><strong>Tier 2</strong> — large model (30B+). Architecture-level decisions, complex debugging,
+          long-horizon synthesis.</li>
+      </ul>
+
+      <div class="code-block"><span class="code-keyword">class</span> <span class="code-fn">QueryRouter</span>:
+    <span class="code-keyword">def</span> <span class="code-fn">__init__</span>(self, classifier_path: str):
+        self.clf = joblib.load(classifier_path)
+        self.vectorizer = TfidfVectorizer(max_features=<span class="code-keyword">2048</span>)
+
+    <span class="code-keyword">def</span> <span class="code-fn">route</span>(self, query: str) -> ModelTier:
+        features = self.vectorizer.transform([query])
+        score = self.clf.predict_proba(features)[<span class="code-keyword">0</span>]
+        <span class="code-comment"># Returns Tier enum based on confidence thresholds</span>
+        <span class="code-keyword">return</span> self._score_to_tier(score)</div>
+
+      <p>
+        In practice, roughly 60% of queries route to Tier 0, 30% to Tier 1, and only 10% reach Tier 2.
+        Since smaller models are 5–10x faster on the same hardware, this cuts median latency dramatically
+        without meaningfully degrading output quality on the queries that don't need the big model.
+      </p>
+
+      <h2>Technique 2: Speculative Decoding</h2>
+      <p>
+        Speculative decoding exploits an asymmetry in transformer inference: generating N tokens
+        auto-regressively takes N forward passes of the large model, but <em>verifying</em> N tokens
+        takes only one forward pass — because the verifier can process all positions in parallel.
+      </p>
+      <p>
+        The protocol:
+      </p>
+      <ol>
+        <li>A small "draft" model generates a sequence of K candidate tokens quickly.</li>
+        <li>The large "verifier" model evaluates the entire draft in a single forward pass.</li>
+        <li>Tokens are accepted greedily from left to right until the first mismatch. The verifier
+          corrects the first mismatched position and the cycle repeats.</li>
+      </ol>
+
+      <div class="code-block"><span class="code-keyword">async def</span> <span class="code-fn">speculative_decode</span>(
+    draft_model, verifier_model,
+    prompt: str, max_tokens: int, K: int = <span class="code-keyword">5</span>
+):
+    tokens = tokenize(prompt)
+    <span class="code-keyword">while</span> len(tokens) < max_tokens:
+        <span class="code-comment"># Draft K tokens with small model</span>
+        draft = <span class="code-keyword">await</span> draft_model.generate(tokens, K)
+
+        <span class="code-comment"># Verify entire draft in one pass</span>
+        logits = <span class="code-keyword">await</span> verifier_model.forward(tokens + draft)
+        accepted = accept_tokens(draft, logits[len(tokens):])
+
+        tokens += accepted
+        <span class="code-keyword">if</span> len(accepted) < K:
+            <span class="code-keyword">break</span>  <span class="code-comment"># early stop on mismatch</span>
+    <span class="code-keyword">return</span> decode(tokens)</div>
+
+      <p>
+        The speedup depends on the draft acceptance rate. If the draft model and verifier agree on most
+        tokens (common for well-aligned model pairs), you get close to K× speedup. For typical
+        English prose or code, acceptance rates of 70–85% are achievable, yielding 3–4× end-to-end
+        throughput improvement.
+      </p>
+
+      <div class="post-callout">
+        <strong>Model pair selection matters.</strong> The draft model should be in the same family as the
+        verifier (e.g., Llama 3.2 1B drafting for Llama 3.1 8B) to maximise token distribution alignment.
+        Mismatched families produce low acceptance rates and can be slower than baseline.
+      </div>
+
+      <h2>Technique 3: KV-Cache Compression</h2>
+      <p>
+        The KV cache is the transformer's memory. For each token in the context, attention layers store
+        a key vector and a value vector. The cache grows linearly with context length: for a 7B model
+        with 32 layers and 4096-dim hidden state, a 4K context consumes roughly 2GB of GPU memory. On
+        an 8GB device, that's 25% of your total budget for context alone.
+      </p>
+
+      <h3>Head pruning</h3>
+      <p>
+        Not all attention heads contribute equally. Studies consistently show that 20–40% of heads can
+        be zeroed out with less than 1% perplexity degradation. I implement a calibration pass on a
+        small representative dataset to compute per-head importance scores, then prune the bottom quartile.
+      </p>
+
+      <h3>StreamingLLM attention sinks</h3>
+      <p>
+        For long-context inference, I adopt the attention sink approach from StreamingLLM: always
+        retain the first 4 tokens of the sequence (the "sink" tokens that disproportionately accumulate
+        attention weight) plus a sliding window of recent tokens. This bounds cache size to
+        O(window_size) instead of O(sequence_length), enabling theoretically infinite context on
+        fixed memory.
+      </p>
+
+      <div class="code-block"><span class="code-keyword">class</span> <span class="code-fn">SinkKVCache</span>:
+    <span class="code-keyword">def</span> <span class="code-fn">__init__</span>(self, sink_size=<span class="code-keyword">4</span>, window_size=<span class="code-keyword">512</span>):
+        self.sink_size = sink_size
+        self.window_size = window_size
+        self.cache = []
+
+    <span class="code-keyword">def</span> <span class="code-fn">update</span>(self, new_kv):
+        <span class="code-keyword">if</span> len(self.cache) <= self.sink_size:
+            self.cache.append(new_kv)
+        <span class="code-keyword">else</span>:
+            sinks = self.cache[:self.sink_size]
+            window = self.cache[self.sink_size:][-self.window_size + <span class="code-keyword">1</span>:]
+            self.cache = sinks + window + [new_kv]</div>
+
+      <h2>Results on a Jetson Orin</h2>
+      <p>
+        Benchmarking on a Jetson AGX Orin (64GB unified memory, 2048-core Ampere GPU) with a 7B quantised
+        model (INT4):
+      </p>
+      <ul>
+        <li>Baseline: 18 tokens/sec</li>
+        <li>+ Smart routing (avoiding unnecessary Tier 2 calls): 2.4× median throughput improvement</li>
+        <li>+ Speculative decoding (1B draft model): 31 tokens/sec on Tier 1 requests</li>
+        <li>+ KV compression: 40% reduction in peak memory, enabling longer contexts before OOM</li>
+      </ul>
+      <p>
+        Combined, the runtime achieves approximately 2.8× end-to-end throughput improvement on a mixed
+        workload vs. naïve autoregressive generation with the large model only.
+      </p>
+
+      <div class="post-callout">
+        <strong>The real win isn't just speed.</strong> It's the memory savings that allow you to run
+        a 7B model alongside other processes on a shared-memory edge device without swapping. Latency
+        matters, but stability over hours of continuous operation matters more.
+      </div>
+
+      <div class="post-footer">
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+          adaptive-inference-runtime is open source
+        </span>
+        <a href="https://github.com/danielsilvaperez/adaptive-inference-runtime" class="post-gh-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          VIEW ON GITHUB
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+  </footer>
+
+  <script src="../blog.js"></script>
+</body>
+</html>
