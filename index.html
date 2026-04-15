@@ -7,10 +7,42 @@
   <title>Danny | SDE Portfolio</title>
   <meta name="description"
     content="Danny is a CS student and full-stack engineer building autonomous agents, trading infrastructure, and edge AI.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danielsilvaperez.com">
+  <meta property="og:title" content="Daniel Silva Perez — SDE Portfolio">
+  <meta property="og:description"
+    content="CS student and full-stack engineer building autonomous agents, trading infrastructure, and edge AI.">
+  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daniel Silva Perez — SDE Portfolio">
+  <meta name="twitter:description"
+    content="CS student and full-stack engineer building autonomous agents, trading infrastructure, and edge AI.">
+  <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Sticky Nav -->
+  <nav class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">DSP</a>
+      <div class="nav-links">
+        <a href="#projects" class="nav-link">PROJECTS</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- Moving Background -->
   <canvas id="bg-canvas"></canvas>
 
@@ -24,6 +56,15 @@
       <h1 class="glitch" data-text="DANIEL SILVA PEREZ">DANIEL SILVA PEREZ</h1>
     </div>
     <p class="tagline">ENGINEERING AUTONOMOUS AGENTS • TRADING INFRASTRUCTURE • EDGE AI</p>
+    <a href="/resume.pdf" class="resume-btn" download>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      RESUME
+    </a>
     <div class="scroll-indicator">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round">
@@ -37,7 +78,7 @@
     <section id="projects">
       <h2>PROJECTS</h2>
       <div id="repos" class="repo-grid">
-        <!-- Fetched from GitHub -->
+        <!-- Skeleton cards injected by JS, then replaced with real data -->
       </div>
     </section>
 
@@ -47,13 +88,13 @@
       <div class="about-content">
         <div class="about-text">
           <p>
-            I'm a full-stack engineer and CS student dedicated to pushing the boundaries of autonomous systems and
-            financial technology. My work focuses on building resilient trading infrastructures and deploying AI models
-            at the edge.
+            CS student with production deployments across three domains: on-chain trading agents executing on Solana
+            with sub-200ms latency, WASM-compiled inference pipelines running at the edge, and distributed systems
+            built to stay up when things break. I write code that ships, not just demos.
           </p>
           <p>
-            Passionate about open source, I'm constantly tinkering with new paradigms in distributed systems and agentic
-            AI. This portfolio is a window into my digital workshop.
+            Currently focused on autonomous multi-agent architectures and real-time financial data pipelines. Open
+            source contributor and occasional writer on the intersection of ML systems and financial infrastructure.
           </p>
           <div class="skill-tags">
             <span class="skill-tag">Next.js</span>
@@ -67,14 +108,16 @@
           </div>
         </div>
         <div class="about-visual">
-          <!-- Optional image or visual placeholder -->
-          <div
-            style="width: 100%; height: 300px; background: linear-gradient(135deg, var(--surface-color) 0%, rgba(0, 255, 106, 0.05) 100%); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; align-items: center; justify-content: center;">
-            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="1"
-              stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.3;">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
+          <div class="terminal-bio">
+            <div class="terminal-header">
+              <span class="terminal-dot dot-red"></span>
+              <span class="terminal-dot dot-yellow"></span>
+              <span class="terminal-dot dot-green"></span>
+              <span class="terminal-title">~/daniel — zsh</span>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+              <!-- Lines injected by JS -->
+            </div>
           </div>
         </div>
       </div>
@@ -115,7 +158,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 DANNY. BUILT WITH INTENT.</p>
+    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
   </footer>
 
   <script src="script.js"></script>
