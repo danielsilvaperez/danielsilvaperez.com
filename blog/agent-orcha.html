@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orchestrating Four AI Agents: Building agent-orcha and The Council | Danny</title>
-  <meta name="description" content="How I built agent-orcha — a parallel multi-agent CLI that dispatches tasks across Codex, Claude, Gemini, and Kimi — and The Council, a shared-context coding roundtable.">
-  <meta property="og:title" content="Orchestrating Four AI Agents: Building agent-orcha and The Council">
-  <meta property="og:description" content="How I built agent-orcha — a parallel multi-agent CLI — and The Council, a shared-context coding roundtable where four LLMs debate and synthesise.">
+  <title>Orchestrating Four AI Agents: Building orcha and council-cli | Danny</title>
+  <meta name="description" content="How I built orcha — a parallel multi-agent CLI that dispatches tasks across Codex, Claude, Gemini, and Kimi — and council-cli, a shared-context coding roundtable.">
+  <meta property="og:title" content="Orchestrating Four AI Agents: Building orcha and council-cli">
+  <meta property="og:description" content="How I built orcha — a parallel multi-agent CLI — and council-cli, a shared-context coding roundtable where four LLMs debate and synthesise.">
   <meta property="og:url" content="https://danielsilvaperez.com/blog/agent-orcha.html">
   <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@
 
     <header class="post-header">
       <span class="post-tag">AI AGENTS</span>
-      <h1 class="post-title">Orchestrating Four AI Agents: Building agent-orcha and The Council</h1>
+      <h1 class="post-title">Orchestrating Four AI Agents: Building orcha and council-cli</h1>
       <div class="post-meta">
         <span>January 12, 2026</span>
         <span>8 min read</span>
@@ -60,7 +60,7 @@
       </p>
       <p>
         The natural question: what happens if you run all four in parallel and let them disagree? That's
-        the premise behind <strong>agent-orcha</strong> and <strong>the-council</strong>.
+        the premise behind <strong>orcha</strong> and <strong>council-cli</strong>.
       </p>
 
       <h2>Why Multi-Agent Isn't Just Marketing</h2>
@@ -77,9 +77,9 @@
         that neither would surface alone.
       </p>
 
-      <h2>agent-orcha: Parallel Dispatch</h2>
+      <h2>orcha: Parallel Dispatch</h2>
       <p>
-        The architecture of agent-orcha is deliberately simple. It's a CLI that takes a task description,
+        The architecture of orcha is deliberately simple. It's a CLI that takes a task description,
         spawns N processes (one per model), collects their outputs, and presents them side by side.
       </p>
 
@@ -111,7 +111,7 @@
 
       <h2>Handling Divergence</h2>
       <p>
-        When models disagree significantly, agent-orcha surfaces the disagreement explicitly rather than
+        When models disagree significantly, orcha surfaces the disagreement explicitly rather than
         silently picking a winner. A simple divergence score:
       </p>
 
@@ -130,10 +130,10 @@
         to read all the outputs carefully rather than just taking the first one.
       </p>
 
-      <h2>the-council: Shared Context Roundtable</h2>
+      <h2>council-cli: Shared Context Roundtable</h2>
       <p>
         Parallel dispatch works well for independent tasks. But some problems benefit from models seeing
-        each other's work and building on it. That's the-council.
+        each other's work and building on it. That's council-cli.
       </p>
       <p>
         The protocol:
@@ -201,7 +201,7 @@
 
       <h2>What's Next: The SuperAgent Harness</h2>
       <p>
-        agent-orcha and the-council solve the "one task, multiple perspectives" problem. The next step is
+        orcha and council-cli solve the "one task, multiple perspectives" problem. The next step is
         the "many tasks, persistent context" problem. The <strong>SuperAgent harness</strong> extends this
         into long-horizon autonomous workflows — sandboxed code execution, persistent memory across sessions,
         skill registries, and subagent delegation where specialized agents handle subtasks and report back
@@ -215,9 +215,9 @@
 
       <div class="post-footer">
         <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
-          agent-orcha is open source
+          orcha is open source
         </span>
-        <a href="https://github.com/danielsilvaperez/agent-orcha" class="post-gh-link" target="_blank" rel="noopener">
+        <a href="https://github.com/danielsilvaperez/orcha" class="post-gh-link" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           VIEW ON GITHUB
         </a>

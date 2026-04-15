@@ -1,6 +1,6 @@
 const FLAGSHIP_PROJECTS = [
   {
-    name: 'trading-core',
+    name: 'voltage-kalshi',
     eyebrow: 'Flagship 01',
     summary:
       'A live Kalshi BTC volatility system that fuses streaming market data, feature engineering, and a LightGBM plus PatchTST ensemble into a trading loop operating with real capital.',
@@ -10,12 +10,12 @@ const FLAGSHIP_PROJECTS = [
     challenge: 'Forecasting volatility rather than price direction under live market conditions.',
     proof: ['Kraken WebSocket ingestion', 'Kalshi order-book signal', 'Model ensemble orchestration'],
     topics: ['LightGBM', 'PatchTST', 'WebSockets', 'Quant trading', 'Kalshi'],
-    githubUrl: 'https://github.com/danielsilvaperez/trading-core',
+    githubUrl: 'https://github.com/danielsilvaperez/voltage-kalshi',
     articleUrl: 'blog/trading-core.html',
     ctaLabel: 'READ BUILD NOTE',
   },
   {
-    name: 'whale-copy-rs',
+    name: 'whaleflow',
     eyebrow: 'Flagship 02',
     summary:
       'A low-latency Rust execution path for mirroring high-signal on-chain wallets, designed for speed, deterministic handling, and sharp operational feedback loops.',
@@ -25,12 +25,12 @@ const FLAGSHIP_PROJECTS = [
     challenge: 'Turning on-chain observation into immediate mirrored positioning without introducing avoidable latency.',
     proof: ['Rust-first execution path', 'On-chain position mirroring', 'Latency-aware trade handling'],
     topics: ['Rust', 'On-chain analytics', 'Execution systems', 'Trading infra'],
-    githubUrl: 'https://github.com/danielsilvaperez/whale-copy-rs',
-    articleUrl: 'https://github.com/danielsilvaperez/whale-copy-rs',
+    githubUrl: 'https://github.com/danielsilvaperez/whaleflow',
+    articleUrl: 'https://github.com/danielsilvaperez/whaleflow',
     ctaLabel: 'VIEW REPOSITORY',
   },
   {
-    name: 'adaptive-inference-runtime',
+    name: 'air-runtime',
     eyebrow: 'Flagship 03',
     summary:
       'An edge-focused inference runtime that combines speculative decoding, smart routing, and KV-cache compression so smaller devices can carry more useful model workloads.',
@@ -40,12 +40,12 @@ const FLAGSHIP_PROJECTS = [
     challenge: 'Making constrained hardware practical for modern inference patterns.',
     proof: ['Speculative decoding path', 'KV-cache compression', 'Runtime-level routing'],
     topics: ['Edge AI', 'Inference', 'KV cache', 'Runtime systems'],
-    githubUrl: 'https://github.com/danielsilvaperez/adaptive-inference-runtime',
+    githubUrl: 'https://github.com/danielsilvaperez/air-runtime',
     articleUrl: 'blog/adaptive-inference.html',
     ctaLabel: 'READ BUILD NOTE',
   },
   {
-    name: 'agent-orcha',
+    name: 'orcha',
     eyebrow: 'Flagship 04',
     summary:
       'A multi-agent orchestration layer that dispatches work across Codex, Claude, Gemini, and Kimi in parallel to surface disagreement, synthesis, and better execution paths.',
@@ -55,12 +55,12 @@ const FLAGSHIP_PROJECTS = [
     challenge: 'Making heterogeneous model strengths additive instead of noisy.',
     proof: ['Parallel agent dispatch', 'Cross-model synthesis', 'Task routing orchestration'],
     topics: ['AI agents', 'TypeScript', 'Orchestration', 'LLM systems'],
-    githubUrl: 'https://github.com/danielsilvaperez/agent-orcha',
+    githubUrl: 'https://github.com/danielsilvaperez/orcha',
     articleUrl: 'blog/agent-orcha.html',
     ctaLabel: 'READ BUILD NOTE',
   },
   {
-    name: 'the-council',
+    name: 'council-cli',
     eyebrow: 'Flagship 05',
     summary:
       'A multi-agent roundtable for coding and architectural review that turns model disagreement into a structured decision-making process rather than a hidden failure mode.',
@@ -70,8 +70,8 @@ const FLAGSHIP_PROJECTS = [
     challenge: 'Preserving shared context while letting specialist agents critique the same problem from different angles.',
     proof: ['Shared context handoff', 'Multi-agent review ritual', 'Architecture-oriented critiques'],
     topics: ['AI agents', 'Code review', 'Decision systems', 'Collaboration'],
-    githubUrl: 'https://github.com/danielsilvaperez/the-council',
-    articleUrl: 'https://github.com/danielsilvaperez/the-council',
+    githubUrl: 'https://github.com/danielsilvaperez/council-cli',
+    articleUrl: 'https://github.com/danielsilvaperez/council-cli',
     ctaLabel: 'VIEW REPOSITORY',
   },
 ];
@@ -244,10 +244,10 @@ class Portfolio {
       { text: '$ whoami', type: 'cmd' },
       { text: 'daniel_silva_perez  # CS @ MDC \'27', type: 'output' },
       { text: '$ cat flagship_projects.txt', type: 'cmd' },
-      { text: '→ trading-core · live Kalshi volatility system', type: 'output' },
-      { text: '→ whale-copy-rs · latency-aware Rust execution path', type: 'output' },
-      { text: '→ adaptive-inference-runtime · edge inference runtime', type: 'output' },
-      { text: '→ agent-orcha · parallel multi-agent dispatcher', type: 'output' },
+      { text: '→ voltage-kalshi · live Kalshi volatility system', type: 'output' },
+      { text: '→ whaleflow · latency-aware Rust execution path', type: 'output' },
+      { text: '→ air-runtime · edge inference runtime', type: 'output' },
+      { text: '→ orcha · parallel multi-agent dispatcher', type: 'output' },
       { text: '$ echo $STATUS', type: 'cmd' },
       { text: 'open to SWE internships & new grad roles', type: 'accent' },
     ];

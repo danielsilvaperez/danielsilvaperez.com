@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adaptive Inference at the Edge | Danny</title>
-  <meta name="description" content="How adaptive-inference-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime for constrained hardware.">
+  <meta name="description" content="How air-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime for constrained hardware.">
   <meta property="og:title" content="Adaptive Inference at the Edge: Speculative Decoding and KV-Cache Compression">
-  <meta property="og:description" content="How adaptive-inference-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime for constrained hardware.">
+  <meta property="og:description" content="How air-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime for constrained hardware.">
   <meta property="og:url" content="https://danielsilvaperez.com/blog/adaptive-inference.html">
   <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,7 +60,7 @@
         assumptions don't hold. The model fits. The naïve runtime doesn't.
       </p>
       <p>
-        <strong>adaptive-inference-runtime</strong> is a Python project that packages three techniques —
+        <strong>air-runtime</strong> is a Python project that packages three techniques —
         smart routing, speculative decoding, and KV-cache compression — into a single coherent runtime.
         None of these are new ideas. What's new is combining them in a way that's practical for constrained
         hardware, without requiring custom CUDA kernels or a PhD to configure.
@@ -213,9 +213,9 @@
 
       <div class="post-footer">
         <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
-          adaptive-inference-runtime is open source
+          air-runtime is open source
         </span>
-        <a href="https://github.com/danielsilvaperez/adaptive-inference-runtime" class="post-gh-link" target="_blank" rel="noopener">
+        <a href="https://github.com/danielsilvaperez/air-runtime" class="post-gh-link" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           VIEW ON GITHUB
         </a>

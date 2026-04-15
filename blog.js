@@ -1,12 +1,12 @@
 const POSTS = [
   {
     slug: 'trading-core',
-    title: 'Inside trading-core: Building a Kalshi BTC Volatility Bot',
+    title: 'Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot',
     date: '2026-03-18',
     readTime: '9 min read',
     tag: 'TRADING',
     excerpt:
-      `Kalshi is a regulated prediction market — you are not trading BTC itself, you are trading binary contracts on whether BTC closes above or below a level. The edge is forecasting volatility, not price direction. This is how I built trading-core: a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data and deployed with real capital.`,
+      `Kalshi is a regulated prediction market — you are not trading BTC itself, you are trading binary contracts on whether BTC closes above or below a level. The edge is forecasting volatility, not price direction. This is how I built voltage-kalshi: a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data and deployed with real capital.`,
     href: 'blog/trading-core.html',
   },
   {
@@ -16,17 +16,17 @@ const POSTS = [
     readTime: '10 min read',
     tag: 'EDGE AI',
     excerpt:
-      `The bottleneck for edge LLM workloads is usually the runtime, not the model. adaptive-inference-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime that better fits constrained hardware.`,
+      `The bottleneck for edge LLM workloads is usually the runtime, not the model. air-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime that better fits constrained hardware.`,
     href: 'blog/adaptive-inference.html',
   },
   {
     slug: 'agent-orcha',
-    title: 'Orchestrating Four AI Agents: Building agent-orcha and The Council',
+    title: 'Orchestrating Four AI Agents: Building orcha and council-cli',
     date: '2026-01-12',
     readTime: '8 min read',
     tag: 'AI AGENTS',
     excerpt:
-      `Every LLM fails differently. agent-orcha explores what happens when Codex, Claude, Gemini, and Kimi work in parallel and are forced into an explicit synthesis loop instead of hidden disagreement.`,
+      `Every LLM fails differently. orcha explores what happens when Codex, Claude, Gemini, and Kimi work in parallel and are forced into an explicit synthesis loop instead of hidden disagreement.`,
     href: 'blog/agent-orcha.html',
   },
 ];
