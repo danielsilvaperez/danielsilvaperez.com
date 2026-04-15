@@ -457,14 +457,18 @@ class Portfolio {
     githubBtn.rel = 'noopener';
     githubBtn.textContent = 'VIEW ON GITHUB';
 
-    const articleBtn = document.createElement('a');
-    articleBtn.className = 'modal-btn modal-btn-secondary';
-    articleBtn.href = project.articleUrl;
-    articleBtn.target = project.articleUrl.startsWith('http') ? '_blank' : '_self';
-    articleBtn.rel = project.articleUrl.startsWith('http') ? 'noopener' : '';
-    articleBtn.textContent = project.ctaLabel;
+    this.modalActions.append(githubBtn);
 
-    this.modalActions.append(githubBtn, articleBtn);
+    if (project.githubUrl !== project.articleUrl) {
+      const articleBtn = document.createElement('a');
+      articleBtn.className = 'modal-btn modal-btn-secondary';
+      articleBtn.href = project.articleUrl;
+      articleBtn.target = project.articleUrl.startsWith('http') ? '_blank' : '_self';
+      articleBtn.rel = project.articleUrl.startsWith('http') ? 'noopener' : '';
+      articleBtn.textContent = project.ctaLabel;
+      
+      this.modalActions.append(articleBtn);
+    }
 
     this.modal.classList.add('open');
     document.body.classList.add('modal-open');
