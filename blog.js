@@ -6,34 +6,34 @@
 
 const POSTS = [
   {
-    slug: 'trading-agents-solana',
-    title: 'Building Sub-200ms Trading Agents on Solana',
+    slug: 'trading-core',
+    title: 'Inside trading-core: Building a Kalshi BTC Volatility Bot',
     date: '2026-03-18',
-    readTime: '8 min read',
+    readTime: '9 min read',
     tag: 'TRADING',
     excerpt:
-      `Most trading bots are slow because they're built like web apps. Getting to sub-200ms on Solana means rethinking the entire stack — from RPC selection and account subscription strategies to transaction assembly and retry logic. Here's what I learned building one end-to-end.`,
-    href: null, // set to 'blog/trading-agents-solana.html' when the post page exists
+      `Kalshi is a regulated prediction market — you're not trading BTC itself, you're trading binary contracts on whether BTC closes above or below a level. The edge is forecasting volatility, not price direction. This is how I built trading-core: a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data, deployed with real capital.`,
+    href: 'blog/trading-core.html',
   },
   {
-    slug: 'wasm-webgpu-inference',
-    title: 'Edge Inference with WASM + WebGPU: A Practical Guide',
+    slug: 'adaptive-inference',
+    title: 'Adaptive Inference at the Edge: Speculative Decoding and KV-Cache Compression',
     date: '2026-02-04',
-    readTime: '11 min read',
+    readTime: '10 min read',
     tag: 'EDGE AI',
     excerpt:
-      'Running ML models at the edge has historically meant ONNX Runtime on mobile or TFLite on embedded chips. WebAssembly + WebGPU changes that equation entirely — you get near-native throughput in a browser tab with zero install friction. This is how I compiled a quantised Whisper variant to WASM and ran it on a $35 device.',
-    href: null,
+      `The problem with running LLMs on edge devices isn't the model — it's the runtime. Most inference stacks are designed for data centers with 40GB of HBM and a 400W power envelope. adaptive-inference-runtime packages three techniques — smart routing, speculative decoding, and KV-cache compression — into a single Python runtime that actually fits constrained hardware.`,
+    href: 'blog/adaptive-inference.html',
   },
   {
-    slug: 'fault-tolerant-data-pipelines',
-    title: 'Designing Fault-Tolerant Pipelines for Real-Time Financial Data',
+    slug: 'agent-orcha',
+    title: 'Orchestrating Four AI Agents: Building agent-orcha and The Council',
     date: '2026-01-12',
-    readTime: '6 min read',
-    tag: 'SYSTEMS',
+    readTime: '8 min read',
+    tag: 'AI AGENTS',
     excerpt:
-      'Financial data pipelines have a deceptive reliability requirement: a 99.9% uptime sounds fine until you realise that 0.1% failure during market open costs real money. This post covers the checkpointing, idempotency, and back-pressure patterns I use to build pipelines that stay coherent under load and recover gracefully from partial failures.',
-    href: null,
+      `Every LLM has a different failure mode. Claude reasons carefully but sometimes over-hedges. Codex writes tight code but misses architectural concerns. Gemini synthesises well but hallucinates details. Kimi holds long context but loses coherence. What if you could run all four in parallel and let them disagree? That's agent-orcha.`,
+    href: 'blog/agent-orcha.html',
   },
 ];
 

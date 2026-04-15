@@ -143,14 +143,15 @@ class Portfolio {
     if (!terminal) return;
 
     const lines = [
-      { text: '$ whoami',                                    type: 'cmd'    },
-      { text: 'daniel_silva_perez',                          type: 'output' },
-      { text: '$ cat focus.txt',                             type: 'cmd'    },
-      { text: '→ On-chain trading agents (Solana, <200ms)',  type: 'output' },
-      { text: '→ Edge inference · WASM + WebGPU',           type: 'output' },
-      { text: '→ Distributed systems & agentic AI',         type: 'output' },
-      { text: '$ echo $STATUS',                              type: 'cmd'    },
-      { text: 'Open to SWE internships & research roles',   type: 'accent' },
+      { text: '$ whoami',                                           type: 'cmd'    },
+      { text: 'daniel_silva_perez  # CS @ MDC \'27',               type: 'output' },
+      { text: '$ cat ships.txt',                                    type: 'cmd'    },
+      { text: '→ trading-core · Kalshi bot (LightGBM + PatchTST)', type: 'output' },
+      { text: '→ whale-copy-rs · on-chain mirroring in Rust',      type: 'output' },
+      { text: '→ adaptive-inference-runtime · edge AI inference',  type: 'output' },
+      { text: '→ agent-orcha · Codex+Claude+Gemini+Kimi in ∥',    type: 'output' },
+      { text: '$ echo $STATUS',                                     type: 'cmd'    },
+      { text: 'open to SWE internships & new grad roles',          type: 'accent' },
     ];
 
     lines.forEach((line, i) => {
