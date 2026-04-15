@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danny | Blog</title>
+  <meta name="description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danielsilvaperez.com/blog.html">
+  <meta property="og:title" content="Danny's Blog — Autonomous Systems & Edge AI">
+  <meta property="og:description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
+  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Danny's Blog — Autonomous Systems & Edge AI">
+  <meta name="twitter:description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
+  <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Sticky Nav -->
+  <nav class="site-nav visible" id="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">DSP</a>
+      <div class="nav-links">
+        <a href="index.html#projects" class="nav-link">PROJECTS</a>
+        <a href="index.html#about" class="nav-link">ABOUT</a>
+        <a href="blog.html" class="nav-link" aria-current="page">BLOG</a>
+        <a href="index.html#contact" class="nav-link">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Moving Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <div class="blog-hero">
+    <a href="index.html" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 5l-7 7 7 7" />
+      </svg>
+      BACK TO PORTFOLIO
+    </a>
+    <h1>WRITING</h1>
+    <p>Notes on autonomous systems, trading infrastructure, and edge AI.</p>
+
+    <div class="blog-grid" id="blog-grid">
+      <!-- Rendered by blog.js -->
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+  </footer>
+
+  <script src="blog.js"></script>
+</body>
+
+</html>
