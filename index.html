@@ -38,6 +38,7 @@
       <div class="nav-links">
         <a href="#projects" class="nav-link">PROJECTS</a>
         <a href="#about" class="nav-link">ABOUT</a>
+        <a href="blog.html" class="nav-link">BLOG</a>
         <a href="#contact" class="nav-link">CONTACT</a>
       </div>
     </div>
@@ -160,6 +161,20 @@
   <footer>
     <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
   </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <h2 class="modal-repo-name" id="modal-name"></h2>
+        <div class="modal-stats" id="modal-stats"></div>
+      </div>
+      <p class="modal-description" id="modal-description"></p>
+      <div class="modal-topics" id="modal-topics"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

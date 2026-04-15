@@ -18,6 +18,7 @@ class Portfolio {
     this.initGlitch();
     this.initTerminal();
     this.initScrollReveal();
+    this.initModal();
     this.fetchRepos();
     this.animate();
     this.updateFooterYear();
@@ -206,7 +207,8 @@ class Portfolio {
 
     try {
       const response = await fetch(
-        'https://api.github.com/users/danielsilvaperez/repos?sort=updated&per_page=12'
+        'https://api.github.com/users/danielsilvaperez/repos?sort=updated&per_page=12',
+        { headers: { Accept: 'application/vnd.github+json' } }
       );
       if (!response.ok) throw new Error('API Error');
 
@@ -246,17 +248,124 @@ class Portfolio {
         stars.className = 'repo-stars';
         stars.textContent = `★ ${repo.stargazers_count}`;
 
+        const footer = document.createElement('div');
+        footer.className = 'repo-card-footer';
+
         meta.appendChild(lang);
         meta.appendChild(stars);
+
+        const detailsBtn = document.createElement('button');
+        detailsBtn.className = 'repo-details-btn';
+        detailsBtn.textContent = 'DETAILS';
+        detailsBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.openModal(repo);
+        });
+
+        footer.appendChild(meta);
+        footer.appendChild(detailsBtn);
         card.appendChild(h3);
         card.appendChild(desc);
-        card.appendChild(meta);
+        card.appendChild(footer);
         container.appendChild(card);
       });
     } catch (err) {
       console.error('Failed to fetch repos', err);
       container.innerHTML = '<p style="color: var(--accent-pink)">Project stream temporarily offline.</p>';
     }
+  }
+
+  // --- PROJECT DETAIL MODAL ---
+  initModal() {
+    this.modal = document.getElementById('modal-overlay');
+    if (!this.modal) return;
+
+    const close = () => this.modal.classList.remove('open');
+
+    document.getElementById('modal-close').addEventListener('click', close);
+    this.modal.addEventListener('click', (e) => {
+      if (e.target === this.modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+
+  openModal(repo) {
+    if (!this.modal) return;
+
+    // Name + GitHub link
+    const nameEl = document.getElementById('modal-name');
+    nameEl.innerHTML = '';
+    const nameLink = document.createElement('a');
+    nameLink.textContent = repo.name;
+    try {
+      const u = new URL(repo.html_url);
+      nameLink.href = u.protocol === 'https:' ? repo.html_url : '#';
+    } catch { nameLink.href = '#'; }
+    nameLink.target = '_blank';
+    nameLink.rel = 'noopener';
+    nameEl.appendChild(nameLink);
+
+    // Stats
+    const statsEl = document.getElementById('modal-stats');
+    statsEl.innerHTML = '';
+    const statsData = [
+      { cls: 'modal-stat-lang', text: repo.language || 'Code' },
+      { cls: 'modal-stat-stars', text: `★ ${repo.stargazers_count}` },
+      { cls: 'modal-stat-forks', text: `⑂ ${repo.forks_count}` },
+    ];
+    statsData.forEach(({ cls, text }) => {
+      const span = document.createElement('span');
+      span.className = `modal-stat ${cls}`;
+      span.textContent = text;
+      statsEl.appendChild(span);
+    });
+
+    // Description
+    document.getElementById('modal-description').textContent =
+      repo.description || 'No description provided.';
+
+    // Topics
+    const topicsEl = document.getElementById('modal-topics');
+    topicsEl.innerHTML = '';
+    (repo.topics || []).forEach(topic => {
+      const tag = document.createElement('span');
+      tag.className = 'modal-topic';
+      tag.textContent = topic;
+      topicsEl.appendChild(tag);
+    });
+
+    // Actions
+    const actionsEl = document.getElementById('modal-actions');
+    actionsEl.innerHTML = '';
+    const ghBtn = document.createElement('a');
+    ghBtn.className = 'modal-btn modal-btn-primary';
+    ghBtn.textContent = 'VIEW ON GITHUB';
+    try {
+      const u = new URL(repo.html_url);
+      ghBtn.href = u.protocol === 'https:' ? repo.html_url : '#';
+    } catch { ghBtn.href = '#'; }
+    ghBtn.target = '_blank';
+    ghBtn.rel = 'noopener';
+    actionsEl.appendChild(ghBtn);
+
+    if (repo.homepage) {
+      try {
+        const u = new URL(repo.homepage);
+        if (u.protocol === 'https:' || u.protocol === 'http:') {
+          const siteBtn = document.createElement('a');
+          siteBtn.className = 'modal-btn modal-btn-secondary';
+          siteBtn.textContent = 'LIVE SITE';
+          siteBtn.href = repo.homepage;
+          siteBtn.target = '_blank';
+          siteBtn.rel = 'noopener';
+          actionsEl.appendChild(siteBtn);
+        }
+      } catch { /* invalid URL — skip */ }
+    }
+
+    this.modal.classList.add('open');
   }
 
   // --- FOOTER YEAR ---
