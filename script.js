@@ -115,13 +115,14 @@ class Portfolio {
 
     if (this.prefersReducedMotion) return;
 
-    for (let i = 0; i < 110; i += 1) {
+    for (let i = 0; i < 160; i += 1) {
       this.particles.push({
         x: Math.random() * this.canvas.width,
         y: Math.random() * this.canvas.height,
-        size: Math.random() * 2,
-        speed: Math.random() * 0.4 + 0.08,
-        opacity: Math.random() * 0.45 + 0.1,
+        size: Math.random() * 2.5 + 0.5,
+        speed: Math.random() * 0.5 + 0.12,
+        opacity: Math.random() * 0.55 + 0.15,
+        drift: (Math.random() - 0.5) * 0.3,
       });
     }
   }
@@ -136,18 +137,54 @@ class Portfolio {
     if (!this.ctx || !this.canvas) return;
 
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.ctx.fillStyle = getComputedStyle(document.documentElement)
+    const accentColor = getComputedStyle(document.documentElement)
       .getPropertyValue('--accent-color')
       .trim();
 
+    // Draw connection lines between nearby particles
+    const connectionDist = 120;
+    for (let i = 0; i < this.particles.length; i++) {
+      for (let j = i + 1; j < this.particles.length; j++) {
+        const dx = this.particles[i].x - this.particles[j].x;
+        const dy = this.particles[i].y - this.particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < connectionDist) {
+          this.ctx.globalAlpha = (1 - dist / connectionDist) * 0.12;
+          this.ctx.strokeStyle = accentColor;
+          this.ctx.lineWidth = 0.5;
+          this.ctx.beginPath();
+          this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
+          this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
+          this.ctx.stroke();
+        }
+      }
+    }
+
+    // Draw particles
+    this.ctx.fillStyle = accentColor;
     this.particles.forEach((particle) => {
       this.ctx.globalAlpha = particle.opacity;
       this.ctx.beginPath();
       this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       this.ctx.fill();
 
+      // Add subtle glow to larger particles
+      if (particle.size > 1.5) {
+        this.ctx.globalAlpha = particle.opacity * 0.3;
+        this.ctx.beginPath();
+        this.ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
+        this.ctx.fill();
+      }
+
       particle.y -= particle.speed;
-      if (particle.y < 0) particle.y = this.canvas.height;
+      particle.x += particle.drift;
+
+      if (particle.y < -10) {
+        particle.y = this.canvas.height + 10;
+        particle.x = Math.random() * this.canvas.width;
+      }
+      if (particle.x < -10) particle.x = this.canvas.width + 10;
+      if (particle.x > this.canvas.width + 10) particle.x = -10;
     });
 
     this.ctx.globalAlpha = 1;
@@ -218,17 +255,20 @@ class Portfolio {
     const glitchEl = document.querySelector('.glitch');
     if (!glitchEl || this.prefersReducedMotion) return;
 
-    const fire = (duration = 350) => {
+    const fire = (duration = 500) => {
       glitchEl.classList.add('is-glitching');
       window.setTimeout(() => glitchEl.classList.remove('is-glitching'), duration);
     };
 
-    glitchEl.addEventListener('mouseenter', () => fire(400));
+    glitchEl.addEventListener('mouseenter', () => fire(600));
+
+    // Fire immediately on page load after a brief delay
+    window.setTimeout(() => fire(600), 1500);
 
     const schedule = () => {
-      const delay = 7000 + Math.random() * 4000;
+      const delay = 3000 + Math.random() * 3000;
       this.glitchTimer = window.setTimeout(() => {
-        fire(300);
+        fire(500);
         schedule();
       }, delay);
     };
