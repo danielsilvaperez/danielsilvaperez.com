@@ -1,40 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danny | SDE Portfolio</title>
+  <title>Daniel Silva Perez | Agentic Systems Engineer</title>
   <meta name="description"
-    content="Danny is a CS student and full-stack engineer building autonomous agents, trading infrastructure, and edge AI.">
+    content="Daniel Silva Perez is an engineer building agentic systems, trading infrastructure, and edge inference runtimes. Explore curated flagship projects, writing, and contact information.">
+  <meta name="theme-color" content="#020804">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://danielsilvaperez.com/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/favicon-180.png">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://danielsilvaperez.com">
-  <meta property="og:title" content="Daniel Silva Perez — SDE Portfolio">
+  <meta property="og:url" content="https://danielsilvaperez.com/">
+  <meta property="og:title" content="Daniel Silva Perez — Agentic Systems Engineer">
   <meta property="og:description"
-    content="CS student and full-stack engineer building autonomous agents, trading infrastructure, and edge AI.">
+    content="Curated work spanning autonomous agents, quantitative trading infrastructure, and edge AI runtimes.">
   <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Daniel Silva Perez — SDE Portfolio">
+  <meta name="twitter:title" content="Daniel Silva Perez — Agentic Systems Engineer">
   <meta name="twitter:description"
-    content="CS student and full-stack engineer building autonomous agents, trading infrastructure, and edge AI.">
+    content="Curated work spanning autonomous agents, quantitative trading infrastructure, and edge AI runtimes.">
   <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
 
-  <!-- Content Security Policy -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- Sticky Nav -->
-  <nav class="site-nav" id="site-nav">
+  <a href="#projects" class="skip-link">Skip to flagship projects</a>
+
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">DSP</a>
+      <a href="#top" class="nav-logo">DSP</a>
       <div class="nav-links">
         <a href="#projects" class="nav-link">PROJECTS</a>
         <a href="#about" class="nav-link">ABOUT</a>
@@ -44,29 +46,29 @@
     </div>
   </nav>
 
-  <!-- Moving Background -->
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
 
-  <!-- Custom Cursor -->
-  <div class="cursor"></div>
-  <div class="cursor-follower"></div>
-
-  <!-- Hero -->
-  <header class="hero">
+  <header class="hero" id="top">
     <div class="glitch-wrapper">
       <h1 class="glitch" data-text="DANIEL SILVA PEREZ">DANIEL SILVA PEREZ</h1>
     </div>
     <p class="tagline">AGENTIC AI INFRASTRUCTURE • QUANTITATIVE TRADING BOTS • EDGE INFERENCE SYSTEMS</p>
-    <a href="/resume.pdf" class="resume-btn" download>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-      </svg>
-      RESUME
-    </a>
-    <div class="scroll-indicator">
+    <p class="hero-proof">Curated flagship systems, technical writing, and recruiter-safe contact paths.</p>
+    <div class="hero-actions">
+      <a href="mailto:danielsp.dev@gmail.com?subject=Resume%20request%20from%20danielsilvaperez.com" class="resume-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        REQUEST RESUME
+      </a>
+      <a href="#projects" class="secondary-btn">VIEW FLAGSHIP WORK</a>
+    </div>
+    <p class="cta-note">Résumé is available on request while the portfolio focuses on selected proof of work.</p>
+    <div class="scroll-indicator" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
@@ -75,15 +77,12 @@
   </header>
 
   <main>
-    <!-- Projects -->
     <section id="projects">
-      <h2>PROJECTS</h2>
-      <div id="repos" class="repo-grid">
-        <!-- Skeleton cards injected by JS, then replaced with real data -->
-      </div>
+      <h2>FLAGSHIP PROJECTS</h2>
+      <p class="section-intro">A deliberately curated set of systems chosen for technical depth, clarity of challenge, and evidence of execution rather than recency of repository activity.</p>
+      <div id="repos" class="repo-grid" aria-live="polite"></div>
     </section>
 
-    <!-- About -->
     <section id="about">
       <h2>ABOUT</h2>
       <div class="about-content">
@@ -91,18 +90,16 @@
           <p>
             Self-taught engineer, four years before my first CS class at Miami Dade College. <strong>trading-core</strong>
             is a live Kalshi BTC volatility bot running a LightGBM + PatchTST Transformer ensemble on real Kraken
-            WebSocket data — real capital, real risk. <strong>whale-copy-rs</strong> mirrors on-chain whale positions
-            automatically, sub-second, in Rust. <strong>adaptive-inference-runtime</strong> packages speculative
-            decoding and KV-cache compression into a single Python runtime for constrained edge devices.
+            WebSocket data with real capital and real risk. <strong>whale-copy-rs</strong> mirrors on-chain whale positions
+            automatically, sub-second, in Rust. <strong>adaptive-inference-runtime</strong> packages speculative decoding and
+            KV-cache compression into a single Python runtime for constrained edge devices.
           </p>
           <p>
-            Currently deep in multi-agent orchestration. <strong>agent-orcha</strong> dispatches tasks across Codex,
-            Claude, Gemini, and Kimi in parallel. <strong>the-council</strong> stages multi-agent coding roundtables
-            with shared context. The <strong>SuperAgent</strong> harness goes further — sandboxed execution, persistent
-            memory, skill registries, subagent delegation. The next wave of software is agentic. I'm building that
-            infrastructure.
+            I am currently deep in multi-agent orchestration. <strong>agent-orcha</strong> dispatches tasks across Codex,
+            Claude, Gemini, and Kimi in parallel. <strong>the-council</strong> stages multi-agent coding roundtables with shared
+            context. The next wave of software is agentic, operational, and evidence-driven. That is the layer I am building.
           </p>
-          <div class="skill-tags">
+          <div class="skill-tags" aria-label="Core technologies">
             <span class="skill-tag">Python</span>
             <span class="skill-tag">Rust</span>
             <span class="skill-tag">TypeScript</span>
@@ -122,29 +119,26 @@
               <span class="terminal-dot dot-green"></span>
               <span class="terminal-title">~/daniel — zsh</span>
             </div>
-            <div class="terminal-body" id="terminal-body">
-              <!-- Lines injected by JS -->
-            </div>
+            <div class="terminal-body" id="terminal-body" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact">
       <div class="contact-container">
         <h2>GET IN TOUCH</h2>
-        <p>I'm always open to discussing collaborative projects, opportunities, or emerging tech.</p>
+        <p>I am open to internships, new-grad roles, and technically ambitious collaborations across agents, trading systems, and infrastructure.</p>
         <div class="contact-links">
           <a href="mailto:danielsp.dev@gmail.com" class="contact-link">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
             EMAIL
           </a>
           <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener" class="contact-link">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
               <rect x="2" y="9" width="4" height="12"></rect>
               <circle cx="4" cy="4" r="2"></circle>
@@ -152,10 +146,8 @@
             LINKEDIN
           </a>
           <a href="https://github.com/danielsilvaperez" target="_blank" rel="noopener" class="contact-link">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-              </path>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
             </svg>
             GITHUB
           </a>
@@ -165,18 +157,25 @@
   </main>
 
   <footer>
-    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+    <p>&copy; <span id="copyright-year"></span> DANIEL SILVA PEREZ. BUILT WITH INTENT.</p>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-name">
     <div class="modal-card">
-      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <button class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
       <div class="modal-header">
         <h2 class="modal-repo-name" id="modal-name"></h2>
         <div class="modal-stats" id="modal-stats"></div>
       </div>
       <p class="modal-description" id="modal-description"></p>
+      <div class="modal-section">
+        <h3 class="modal-subheading">Core challenge</h3>
+        <p class="modal-challenge" id="modal-challenge"></p>
+      </div>
+      <div class="modal-section">
+        <h3 class="modal-subheading">Proof points</h3>
+        <ul class="modal-proof-list" id="modal-proof"></ul>
+      </div>
       <div class="modal-topics" id="modal-topics"></div>
       <div class="modal-actions" id="modal-actions"></div>
     </div>
@@ -184,5 +183,4 @@
 
   <script src="script.js"></script>
 </body>
-
 </html>

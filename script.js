@@ -1,17 +1,97 @@
-/**
- * PREMIUM INTERACTIVE LOGIC - PORTFOLIO 2026
- * - Moving Stars Canvas
- * - Custom Cursor Smoothing
- * - Sticky Nav Show/Hide
- * - Glitch on hover + random interval
- * - Terminal Bio Typewriter
- * - Intersection Observer for Scroll Reveals
- * - GitHub Repo Fetching with Skeleton Loading
- * - Dynamic Footer Year
- */
+const FLAGSHIP_PROJECTS = [
+  {
+    name: 'trading-core',
+    eyebrow: 'Flagship 01',
+    summary:
+      'A live Kalshi BTC volatility system that fuses streaming market data, feature engineering, and a LightGBM plus PatchTST ensemble into a trading loop operating with real capital.',
+    language: 'Python',
+    impact: 'Real capital',
+    status: 'Live system',
+    challenge: 'Forecasting volatility rather than price direction under live market conditions.',
+    proof: ['Kraken WebSocket ingestion', 'Kalshi order-book signal', 'Model ensemble orchestration'],
+    topics: ['LightGBM', 'PatchTST', 'WebSockets', 'Quant trading', 'Kalshi'],
+    githubUrl: 'https://github.com/danielsilvaperez/trading-core',
+    articleUrl: 'blog/trading-core.html',
+    ctaLabel: 'READ BUILD NOTE',
+  },
+  {
+    name: 'whale-copy-rs',
+    eyebrow: 'Flagship 02',
+    summary:
+      'A low-latency Rust execution path for mirroring high-signal on-chain wallets, designed for speed, deterministic handling, and sharp operational feedback loops.',
+    language: 'Rust',
+    impact: 'Sub-second execution path',
+    status: 'Execution infrastructure',
+    challenge: 'Turning on-chain observation into immediate mirrored positioning without introducing avoidable latency.',
+    proof: ['Rust-first execution path', 'On-chain position mirroring', 'Latency-aware trade handling'],
+    topics: ['Rust', 'On-chain analytics', 'Execution systems', 'Trading infra'],
+    githubUrl: 'https://github.com/danielsilvaperez/whale-copy-rs',
+    articleUrl: 'https://github.com/danielsilvaperez/whale-copy-rs',
+    ctaLabel: 'VIEW REPOSITORY',
+  },
+  {
+    name: 'adaptive-inference-runtime',
+    eyebrow: 'Flagship 03',
+    summary:
+      'An edge-focused inference runtime that combines speculative decoding, smart routing, and KV-cache compression so smaller devices can carry more useful model workloads.',
+    language: 'Python',
+    impact: 'Edge deployment focus',
+    status: 'Runtime R&D',
+    challenge: 'Making constrained hardware practical for modern inference patterns.',
+    proof: ['Speculative decoding path', 'KV-cache compression', 'Runtime-level routing'],
+    topics: ['Edge AI', 'Inference', 'KV cache', 'Runtime systems'],
+    githubUrl: 'https://github.com/danielsilvaperez/adaptive-inference-runtime',
+    articleUrl: 'blog/adaptive-inference.html',
+    ctaLabel: 'READ BUILD NOTE',
+  },
+  {
+    name: 'agent-orcha',
+    eyebrow: 'Flagship 04',
+    summary:
+      'A multi-agent orchestration layer that dispatches work across Codex, Claude, Gemini, and Kimi in parallel to surface disagreement, synthesis, and better execution paths.',
+    language: 'TypeScript',
+    impact: 'Parallel agent coordination',
+    status: 'Active orchestration',
+    challenge: 'Making heterogeneous model strengths additive instead of noisy.',
+    proof: ['Parallel agent dispatch', 'Cross-model synthesis', 'Task routing orchestration'],
+    topics: ['AI agents', 'TypeScript', 'Orchestration', 'LLM systems'],
+    githubUrl: 'https://github.com/danielsilvaperez/agent-orcha',
+    articleUrl: 'blog/agent-orcha.html',
+    ctaLabel: 'READ BUILD NOTE',
+  },
+  {
+    name: 'the-council',
+    eyebrow: 'Flagship 05',
+    summary:
+      'A multi-agent roundtable for coding and architectural review that turns model disagreement into a structured decision-making process rather than a hidden failure mode.',
+    language: 'TypeScript',
+    impact: 'Structured review flow',
+    status: 'Decision support',
+    challenge: 'Preserving shared context while letting specialist agents critique the same problem from different angles.',
+    proof: ['Shared context handoff', 'Multi-agent review ritual', 'Architecture-oriented critiques'],
+    topics: ['AI agents', 'Code review', 'Decision systems', 'Collaboration'],
+    githubUrl: 'https://github.com/danielsilvaperez/the-council',
+    articleUrl: 'https://github.com/danielsilvaperez/the-council',
+    ctaLabel: 'VIEW REPOSITORY',
+  },
+];
 
 class Portfolio {
   constructor() {
+    this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    this.activeAnimations = [];
+    this.focusableSelectors = [
+      'a[href]',
+      'button:not([disabled])',
+      'textarea:not([disabled])',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(',');
+
+    document.body.classList.toggle('reduced-motion', this.prefersReducedMotion);
+
     this.initCanvas();
     this.initCursor();
     this.initNav();
@@ -19,370 +99,382 @@ class Portfolio {
     this.initTerminal();
     this.initScrollReveal();
     this.initModal();
-    this.fetchRepos();
-    this.animate();
+    this.renderProjects();
     this.updateFooterYear();
+    this.animate();
   }
 
-  // --- CANVAS BACKGROUND ---
   initCanvas() {
     this.canvas = document.getElementById('bg-canvas');
+    if (!this.canvas) return;
+
     this.ctx = this.canvas.getContext('2d');
     this.particles = [];
     this.resize();
-    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('resize', () => this.resize(), { passive: true });
 
-    for (let i = 0; i < 150; i++) {
+    if (this.prefersReducedMotion) return;
+
+    for (let i = 0; i < 110; i += 1) {
       this.particles.push({
         x: Math.random() * this.canvas.width,
         y: Math.random() * this.canvas.height,
         size: Math.random() * 2,
-        speed: Math.random() * 0.5 + 0.1,
-        opacity: Math.random() * 0.5 + 0.1
+        speed: Math.random() * 0.4 + 0.08,
+        opacity: Math.random() * 0.45 + 0.1,
       });
     }
   }
 
   resize() {
+    if (!this.canvas) return;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
   }
 
   drawParticles() {
+    if (!this.ctx || !this.canvas) return;
+
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
-    this.particles.forEach(p => {
-      this.ctx.globalAlpha = p.opacity;
+    this.ctx.fillStyle = getComputedStyle(document.documentElement)
+      .getPropertyValue('--accent-color')
+      .trim();
+
+    this.particles.forEach((particle) => {
+      this.ctx.globalAlpha = particle.opacity;
       this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       this.ctx.fill();
 
-      p.y -= p.speed;
-      if (p.y < 0) p.y = this.canvas.height;
+      particle.y -= particle.speed;
+      if (particle.y < 0) particle.y = this.canvas.height;
     });
+
     this.ctx.globalAlpha = 1;
   }
 
-  // --- CUSTOM CURSOR ---
-  // Class is added to body so cursor:none is only applied after JS init,
-  // preserving OS cursor for users where JS is unavailable.
   initCursor() {
-    document.body.classList.add('custom-cursor-active');
     this.cursor = document.querySelector('.cursor');
     this.follower = document.querySelector('.cursor-follower');
 
-    window.addEventListener('mousemove', (e) => {
-      const x = e.clientX;
-      const y = e.clientY;
-      this.cursor.style.transform = `translate(${x}px, ${y}px)`;
-      this.follower.style.transform = `translate(${x - 14}px, ${y - 14}px)`;
-    }, { passive: true });
+    if (!this.cursor || !this.follower || this.prefersReducedMotion || !this.hasFinePointer) {
+      document.body.classList.remove('custom-cursor-active');
+      if (this.cursor) this.cursor.hidden = true;
+      if (this.follower) this.follower.hidden = true;
+      return;
+    }
 
-    // Event delegation covers both static and dynamically injected links (e.g. repo cards)
-    document.body.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, .skill-tag')) {
-        this.follower.style.width = '60px';
-        this.follower.style.height = '60px';
-        this.follower.style.background = 'rgba(0, 255, 106, 0.1)';
-      }
-    }, { passive: true });
+    document.body.classList.add('custom-cursor-active');
 
-    document.body.addEventListener('mouseout', (e) => {
-      if (e.target.closest('a, .skill-tag')) {
-        this.follower.style.width = '40px';
-        this.follower.style.height = '40px';
-        this.follower.style.background = 'transparent';
-      }
-    }, { passive: true });
+    window.addEventListener(
+      'mousemove',
+      (event) => {
+        const { clientX, clientY } = event;
+        this.cursor.style.transform = `translate(${clientX}px, ${clientY}px)`;
+        this.follower.style.transform = `translate(${clientX - 14}px, ${clientY - 14}px)`;
+      },
+      { passive: true },
+    );
+
+    document.body.addEventListener(
+      'mouseover',
+      (event) => {
+        if (event.target.closest('a, button, .skill-tag, .repo-card')) {
+          this.follower.style.width = '60px';
+          this.follower.style.height = '60px';
+          this.follower.style.background = 'rgba(0, 255, 106, 0.1)';
+        }
+      },
+      { passive: true },
+    );
+
+    document.body.addEventListener(
+      'mouseout',
+      (event) => {
+        if (event.target.closest('a, button, .skill-tag, .repo-card')) {
+          this.follower.style.width = '40px';
+          this.follower.style.height = '40px';
+          this.follower.style.background = 'transparent';
+        }
+      },
+      { passive: true },
+    );
   }
 
-  // --- STICKY NAV ---
-  // Hidden until user scrolls past the hero, then slides in.
   initNav() {
     const nav = document.getElementById('site-nav');
     if (!nav) return;
 
-    // heroHeight re-read inside handler so it stays correct after resize
-    window.addEventListener('scroll', () => {
-      const heroHeight = window.innerHeight * 0.6;
-      if (window.scrollY > heroHeight) {
-        nav.classList.add('visible');
-      } else {
-        nav.classList.remove('visible');
-      }
-    }, { passive: true });
+    const onScroll = () => {
+      const heroHeight = window.innerHeight * 0.45;
+      nav.classList.toggle('visible', window.scrollY > heroHeight);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // --- GLITCH EFFECT ---
-  // Triggers on hover and on a randomised interval (~8s) instead of running
-  // continuously, so it reads as intentional rather than a rendering bug.
   initGlitch() {
     const glitchEl = document.querySelector('.glitch');
-    if (!glitchEl) return;
+    if (!glitchEl || this.prefersReducedMotion) return;
 
     const fire = (duration = 350) => {
       glitchEl.classList.add('is-glitching');
-      setTimeout(() => glitchEl.classList.remove('is-glitching'), duration);
+      window.setTimeout(() => glitchEl.classList.remove('is-glitching'), duration);
     };
 
     glitchEl.addEventListener('mouseenter', () => fire(400));
 
     const schedule = () => {
-      const delay = 7000 + Math.random() * 4000; // 7–11s
-      this.glitchTimer = setTimeout(() => {
+      const delay = 7000 + Math.random() * 4000;
+      this.glitchTimer = window.setTimeout(() => {
         fire(300);
         schedule();
       }, delay);
     };
+
     schedule();
   }
 
-  // --- TERMINAL BIO ---
   initTerminal() {
     const terminal = document.getElementById('terminal-body');
     if (!terminal) return;
 
     const lines = [
-      { text: '$ whoami',                                           type: 'cmd'    },
-      { text: 'daniel_silva_perez  # CS @ MDC \'27',               type: 'output' },
-      { text: '$ cat ships.txt',                                    type: 'cmd'    },
-      { text: '→ trading-core · Kalshi bot (LightGBM + PatchTST)', type: 'output' },
-      { text: '→ whale-copy-rs · on-chain mirroring in Rust',      type: 'output' },
-      { text: '→ adaptive-inference-runtime · edge AI inference',  type: 'output' },
-      { text: '→ agent-orcha · Codex+Claude+Gemini+Kimi in ∥',    type: 'output' },
-      { text: '$ echo $STATUS',                                     type: 'cmd'    },
-      { text: 'open to SWE internships & new grad roles',          type: 'accent' },
+      { text: '$ whoami', type: 'cmd' },
+      { text: 'daniel_silva_perez  # CS @ MDC \'27', type: 'output' },
+      { text: '$ cat flagship_projects.txt', type: 'cmd' },
+      { text: '→ trading-core · live Kalshi volatility system', type: 'output' },
+      { text: '→ whale-copy-rs · latency-aware Rust execution path', type: 'output' },
+      { text: '→ adaptive-inference-runtime · edge inference runtime', type: 'output' },
+      { text: '→ agent-orcha · parallel multi-agent dispatcher', type: 'output' },
+      { text: '$ echo $STATUS', type: 'cmd' },
+      { text: 'open to SWE internships & new grad roles', type: 'accent' },
     ];
 
-    lines.forEach((line, i) => {
-      setTimeout(() => {
-        const el = document.createElement('div');
-        el.className = `terminal-line terminal-${line.type}`;
-        el.textContent = line.text;
-        terminal.appendChild(el);
+    const appendLine = (line) => {
+      const el = document.createElement('div');
+      el.className = `terminal-line terminal-${line.type}`;
+      el.textContent = line.text;
+      terminal.appendChild(el);
+    };
 
-        if (i === lines.length - 1) {
+    if (this.prefersReducedMotion) {
+      lines.forEach(appendLine);
+      return;
+    }
+
+    lines.forEach((line, index) => {
+      const timer = window.setTimeout(() => {
+        appendLine(line);
+        if (index === lines.length - 1) {
           const cursorLine = document.createElement('div');
           cursorLine.className = 'terminal-line terminal-cmd';
           cursorLine.innerHTML = '$ <span class="terminal-cursor">▋</span>';
-          setTimeout(() => terminal.appendChild(cursorLine), 300);
+          terminal.appendChild(cursorLine);
         }
-      }, i * 280);
+      }, index * 260);
+      this.activeAnimations.push(timer);
     });
   }
 
-  // --- SCROLL REVEAL ---
   initScrollReveal() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
+    const sections = document.querySelectorAll('section');
+    if (!sections.length) return;
 
-    document.querySelectorAll('section').forEach(section => {
-      observer.observe(section);
-    });
+    if (this.prefersReducedMotion || !('IntersectionObserver' in window)) {
+      sections.forEach((section) => section.classList.add('visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.12 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
   }
 
-  // --- GITHUB REPOS ---
-  // Shows skeleton cards immediately, fetches top 6 non-fork repos,
-  // then replaces skeletons with real content.
-  async fetchRepos() {
+  renderProjects() {
     const container = document.getElementById('repos');
     if (!container) return;
 
-    // Skeleton placeholder cards
-    container.innerHTML = Array(6).fill(null).map(() => `
-      <div class="repo-card repo-skeleton">
-        <div class="skeleton-line skeleton-title"></div>
-        <div class="skeleton-line"></div>
-        <div class="skeleton-line skeleton-short"></div>
-        <div class="skeleton-meta-row">
-          <div class="skeleton-line skeleton-tag"></div>
-          <div class="skeleton-line skeleton-stars"></div>
-        </div>
-      </div>
-    `).join('');
+    container.innerHTML = '';
 
-    try {
-      const response = await fetch(
-        'https://api.github.com/users/danielsilvaperez/repos?sort=updated&per_page=12',
-        { headers: { Accept: 'application/vnd.github+json' } }
-      );
-      if (!response.ok) throw new Error('API Error');
+    FLAGSHIP_PROJECTS.forEach((project) => {
+      const card = document.createElement('article');
+      card.className = 'repo-card';
 
-      const allRepos = await response.json();
-      const repos = allRepos.filter(r => !r.fork).slice(0, 6);
+      const eyebrow = document.createElement('p');
+      eyebrow.className = 'repo-eyebrow';
+      eyebrow.textContent = project.eyebrow;
 
-      container.innerHTML = '';
+      const title = document.createElement('h3');
+      title.textContent = project.name;
 
-      repos.forEach(repo => {
-        const card = document.createElement('div');
-        card.className = 'repo-card';
+      const summary = document.createElement('p');
+      summary.textContent = project.summary;
 
-        const h3 = document.createElement('h3');
-        const link = document.createElement('a');
-        try {
-          const url = new URL(repo.html_url);
-          link.href = url.protocol === 'https:' ? repo.html_url : '#';
-        } catch {
-          link.href = '#';
-        }
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.textContent = repo.name;
-        h3.appendChild(link);
-
-        const desc = document.createElement('p');
-        desc.textContent = repo.description || 'Exploring the frontiers of engineering and autonomous systems.';
-
-        const meta = document.createElement('div');
-        meta.className = 'repo-meta';
-
-        const lang = document.createElement('span');
-        lang.className = 'repo-lang';
-        lang.textContent = repo.language || 'Code';
-
-        const stars = document.createElement('span');
-        stars.className = 'repo-stars';
-        stars.textContent = `★ ${repo.stargazers_count}`;
-
-        const footer = document.createElement('div');
-        footer.className = 'repo-card-footer';
-
-        meta.appendChild(lang);
-        meta.appendChild(stars);
-
-        const detailsBtn = document.createElement('button');
-        detailsBtn.className = 'repo-details-btn';
-        detailsBtn.textContent = 'DETAILS';
-        detailsBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.openModal(repo);
-        });
-
-        footer.appendChild(meta);
-        footer.appendChild(detailsBtn);
-        card.appendChild(h3);
-        card.appendChild(desc);
-        card.appendChild(footer);
-        container.appendChild(card);
+      const proofList = document.createElement('ul');
+      proofList.className = 'project-proof-list';
+      project.proof.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        proofList.appendChild(li);
       });
-    } catch (err) {
-      console.error('Failed to fetch repos', err);
-      container.innerHTML = '<p style="color: var(--accent-pink)">Project stream temporarily offline.</p>';
-    }
+
+      const footer = document.createElement('div');
+      footer.className = 'repo-card-footer';
+
+      const meta = document.createElement('div');
+      meta.className = 'repo-meta';
+      meta.innerHTML = `
+        <span class="repo-lang">${project.language}</span>
+        <span class="repo-impact">${project.impact}</span>
+      `;
+
+      const detailsBtn = document.createElement('button');
+      detailsBtn.className = 'repo-details-btn';
+      detailsBtn.type = 'button';
+      detailsBtn.textContent = 'DETAILS';
+      detailsBtn.addEventListener('click', () => this.openModal(project, detailsBtn));
+
+      footer.append(meta, detailsBtn);
+      card.append(eyebrow, title, summary, proofList, footer);
+      container.appendChild(card);
+    });
   }
 
-  // --- PROJECT DETAIL MODAL ---
   initModal() {
     this.modal = document.getElementById('modal-overlay');
     if (!this.modal) return;
 
-    const close = () => this.modal.classList.remove('open');
+    this.modalName = document.getElementById('modal-name');
+    this.modalStats = document.getElementById('modal-stats');
+    this.modalDescription = document.getElementById('modal-description');
+    this.modalTopics = document.getElementById('modal-topics');
+    this.modalActions = document.getElementById('modal-actions');
+    this.modalChallenge = document.getElementById('modal-challenge');
+    this.modalProof = document.getElementById('modal-proof');
+    this.modalClose = document.getElementById('modal-close');
 
-    document.getElementById('modal-close').addEventListener('click', close);
-    this.modal.addEventListener('click', (e) => {
-      if (e.target === this.modal) close();
+    const close = () => this.closeModal();
+
+    if (this.modalClose) this.modalClose.addEventListener('click', close);
+
+    this.modal.addEventListener('click', (event) => {
+      if (event.target === this.modal) close();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
+
+    document.addEventListener('keydown', (event) => {
+      if (!this.modal.classList.contains('open')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'Tab') this.maintainFocus(event);
     });
   }
 
-  openModal(repo) {
+  openModal(project, trigger) {
     if (!this.modal) return;
 
-    // Name + GitHub link
-    const nameEl = document.getElementById('modal-name');
-    nameEl.innerHTML = '';
-    const nameLink = document.createElement('a');
-    nameLink.textContent = repo.name;
-    try {
-      const u = new URL(repo.html_url);
-      nameLink.href = u.protocol === 'https:' ? repo.html_url : '#';
-    } catch { nameLink.href = '#'; }
-    nameLink.target = '_blank';
-    nameLink.rel = 'noopener';
-    nameEl.appendChild(nameLink);
+    this.lastFocusedElement = trigger || document.activeElement;
 
-    // Stats
-    const statsEl = document.getElementById('modal-stats');
-    statsEl.innerHTML = '';
-    const statsData = [
-      { cls: 'modal-stat-lang', text: repo.language || 'Code' },
-      { cls: 'modal-stat-stars', text: `★ ${repo.stargazers_count}` },
-      { cls: 'modal-stat-forks', text: `⑂ ${repo.forks_count}` },
-    ];
-    statsData.forEach(({ cls, text }) => {
-      const span = document.createElement('span');
-      span.className = `modal-stat ${cls}`;
-      span.textContent = text;
-      statsEl.appendChild(span);
+    this.modalName.textContent = project.name;
+    this.modalDescription.textContent = project.summary;
+    this.modalChallenge.textContent = project.challenge;
+    this.modalProof.innerHTML = '';
+    project.proof.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      this.modalProof.appendChild(li);
     });
 
-    // Description
-    document.getElementById('modal-description').textContent =
-      repo.description || 'No description provided.';
+    this.modalStats.innerHTML = `
+      <span class="modal-stat modal-stat-lang">${project.language}</span>
+      <span class="modal-stat">${project.status}</span>
+      <span class="modal-stat">${project.impact}</span>
+    `;
 
-    // Topics
-    const topicsEl = document.getElementById('modal-topics');
-    topicsEl.innerHTML = '';
-    (repo.topics || []).forEach(topic => {
+    this.modalTopics.innerHTML = '';
+    project.topics.forEach((topic) => {
       const tag = document.createElement('span');
       tag.className = 'modal-topic';
       tag.textContent = topic;
-      topicsEl.appendChild(tag);
+      this.modalTopics.appendChild(tag);
     });
 
-    // Actions
-    const actionsEl = document.getElementById('modal-actions');
-    actionsEl.innerHTML = '';
-    const ghBtn = document.createElement('a');
-    ghBtn.className = 'modal-btn modal-btn-primary';
-    ghBtn.textContent = 'VIEW ON GITHUB';
-    try {
-      const u = new URL(repo.html_url);
-      ghBtn.href = u.protocol === 'https:' ? repo.html_url : '#';
-    } catch { ghBtn.href = '#'; }
-    ghBtn.target = '_blank';
-    ghBtn.rel = 'noopener';
-    actionsEl.appendChild(ghBtn);
+    this.modalActions.innerHTML = '';
 
-    if (repo.homepage) {
-      try {
-        const u = new URL(repo.homepage);
-        if (u.protocol === 'https:' || u.protocol === 'http:') {
-          const siteBtn = document.createElement('a');
-          siteBtn.className = 'modal-btn modal-btn-secondary';
-          siteBtn.textContent = 'LIVE SITE';
-          siteBtn.href = repo.homepage;
-          siteBtn.target = '_blank';
-          siteBtn.rel = 'noopener';
-          actionsEl.appendChild(siteBtn);
-        }
-      } catch { /* invalid URL — skip */ }
-    }
+    const githubBtn = document.createElement('a');
+    githubBtn.className = 'modal-btn modal-btn-primary';
+    githubBtn.href = project.githubUrl;
+    githubBtn.target = '_blank';
+    githubBtn.rel = 'noopener';
+    githubBtn.textContent = 'VIEW ON GITHUB';
+
+    const articleBtn = document.createElement('a');
+    articleBtn.className = 'modal-btn modal-btn-secondary';
+    articleBtn.href = project.articleUrl;
+    articleBtn.target = project.articleUrl.startsWith('http') ? '_blank' : '_self';
+    articleBtn.rel = project.articleUrl.startsWith('http') ? 'noopener' : '';
+    articleBtn.textContent = project.ctaLabel;
+
+    this.modalActions.append(githubBtn, articleBtn);
 
     this.modal.classList.add('open');
+    document.body.classList.add('modal-open');
+    this.modal.setAttribute('aria-hidden', 'false');
+
+    const focusTarget = this.modalClose || githubBtn;
+    if (focusTarget) focusTarget.focus();
   }
 
-  // --- FOOTER YEAR ---
+  closeModal() {
+    if (!this.modal) return;
+    this.modal.classList.remove('open');
+    this.modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (this.lastFocusedElement && typeof this.lastFocusedElement.focus === 'function') {
+      this.lastFocusedElement.focus();
+    }
+  }
+
+  maintainFocus(event) {
+    const focusable = [...this.modal.querySelectorAll(this.focusableSelectors)].filter(
+      (element) => !element.hasAttribute('hidden'),
+    );
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   updateFooterYear() {
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   }
 
   animate() {
+    if (this.prefersReducedMotion) return;
     this.drawParticles();
-    this.rafId = requestAnimationFrame(() => this.animate());
+    this.rafId = window.requestAnimationFrame(() => this.animate());
   }
 
   destroy() {
-    cancelAnimationFrame(this.rafId);
-    clearTimeout(this.glitchTimer);
+    window.cancelAnimationFrame(this.rafId);
+    window.clearTimeout(this.glitchTimer);
+    this.activeAnimations.forEach((timer) => window.clearTimeout(timer));
   }
 }
 

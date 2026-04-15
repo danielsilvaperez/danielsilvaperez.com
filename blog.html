@@ -1,35 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danny | Blog</title>
-  <meta name="description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
+  <title>Daniel Silva Perez | Writing</title>
+  <meta name="description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems by Daniel Silva Perez.">
+  <meta name="theme-color" content="#020804">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://danielsilvaperez.com/blog.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/favicon-180.png">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danielsilvaperez.com/blog.html">
-  <meta property="og:title" content="Danny's Blog — Autonomous Systems & Edge AI">
+  <meta property="og:title" content="Daniel Silva Perez — Writing on Systems and AI">
   <meta property="og:description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
   <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Danny's Blog — Autonomous Systems & Edge AI">
+  <meta name="twitter:title" content="Daniel Silva Perez — Writing on Systems and AI">
   <meta name="twitter:description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
   <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
 
-  <!-- Content Security Policy -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:;">
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- Sticky Nav -->
-  <nav class="site-nav visible" id="site-nav">
+  <a href="#blog-grid" class="skip-link">Skip to articles</a>
+
+  <nav class="site-nav visible" id="site-nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">DSP</a>
       <div class="nav-links">
@@ -41,34 +43,28 @@
     </div>
   </nav>
 
-  <!-- Moving Background -->
-  <canvas id="bg-canvas"></canvas>
-
-  <!-- Custom Cursor -->
-  <div class="cursor"></div>
-  <div class="cursor-follower"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
 
   <div class="blog-hero">
     <a href="index.html" class="back-link">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M12 5l-7 7 7 7" />
       </svg>
       BACK TO PORTFOLIO
     </a>
     <h1>WRITING</h1>
-    <p>Notes on autonomous systems, trading infrastructure, and edge AI.</p>
+    <p>Technical notes on autonomous systems, trading infrastructure, edge AI, and runtime design.</p>
 
-    <div class="blog-grid" id="blog-grid">
-      <!-- Rendered by blog.js -->
-    </div>
+    <div class="blog-grid" id="blog-grid" aria-live="polite"></div>
   </div>
 
   <footer>
-    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+    <p>&copy; <span id="copyright-year"></span> DANIEL SILVA PEREZ. BUILT WITH INTENT.</p>
   </footer>
 
   <script src="blog.js"></script>
 </body>
-
 </html>

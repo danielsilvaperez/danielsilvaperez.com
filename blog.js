@@ -1,9 +1,3 @@
-/**
- * BLOG PAGE - PORTFOLIO 2026
- * Static post data + rendering. Add new posts to the POSTS array.
- * Each post can optionally link to a separate /blog/{slug}.html page.
- */
-
 const POSTS = [
   {
     slug: 'trading-core',
@@ -12,7 +6,7 @@ const POSTS = [
     readTime: '9 min read',
     tag: 'TRADING',
     excerpt:
-      `Kalshi is a regulated prediction market — you're not trading BTC itself, you're trading binary contracts on whether BTC closes above or below a level. The edge is forecasting volatility, not price direction. This is how I built trading-core: a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data, deployed with real capital.`,
+      `Kalshi is a regulated prediction market — you are not trading BTC itself, you are trading binary contracts on whether BTC closes above or below a level. The edge is forecasting volatility, not price direction. This is how I built trading-core: a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data and deployed with real capital.`,
     href: 'blog/trading-core.html',
   },
   {
@@ -22,7 +16,7 @@ const POSTS = [
     readTime: '10 min read',
     tag: 'EDGE AI',
     excerpt:
-      `The problem with running LLMs on edge devices isn't the model — it's the runtime. Most inference stacks are designed for data centers with 40GB of HBM and a 400W power envelope. adaptive-inference-runtime packages three techniques — smart routing, speculative decoding, and KV-cache compression — into a single Python runtime that actually fits constrained hardware.`,
+      `The bottleneck for edge LLM workloads is usually the runtime, not the model. adaptive-inference-runtime packages smart routing, speculative decoding, and KV-cache compression into a single Python runtime that better fits constrained hardware.`,
     href: 'blog/adaptive-inference.html',
   },
   {
@@ -32,14 +26,16 @@ const POSTS = [
     readTime: '8 min read',
     tag: 'AI AGENTS',
     excerpt:
-      `Every LLM has a different failure mode. Claude reasons carefully but sometimes over-hedges. Codex writes tight code but misses architectural concerns. Gemini synthesises well but hallucinates details. Kimi holds long context but loses coherence. What if you could run all four in parallel and let them disagree? That's agent-orcha.`,
+      `Every LLM fails differently. agent-orcha explores what happens when Codex, Claude, Gemini, and Kimi work in parallel and are forced into an explicit synthesis loop instead of hidden disagreement.`,
     href: 'blog/agent-orcha.html',
   },
 ];
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', {
-    year: 'numeric', month: 'short', day: 'numeric',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   });
 }
 
@@ -47,107 +43,111 @@ function renderPosts() {
   const grid = document.getElementById('blog-grid');
   if (!grid) return;
 
-  POSTS.forEach(post => {
+  POSTS.forEach((post) => {
     const card = document.createElement('a');
     card.className = 'blog-card';
-    // Link to individual post page if it exists, otherwise no navigation
     card.href = post.href || '#';
+
     if (!post.href) {
-      card.addEventListener('click', e => e.preventDefault());
-      card.style.cursor = 'default';
+      card.addEventListener('click', (event) => event.preventDefault());
+      card.setAttribute('aria-disabled', 'true');
     }
 
-    const meta = document.createElement('div');
-    meta.className = 'blog-card-meta';
+    card.innerHTML = `
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">${post.tag}</span>
+        <span>${formatDate(post.date)}</span>
+        <span>${post.readTime}</span>
+      </div>
+      <h3>${post.title}</h3>
+      <p>${post.excerpt}</p>
+      <span class="blog-card-read">${post.href ? 'READ MORE →' : 'COMING SOON'}</span>
+    `;
 
-    const tag = document.createElement('span');
-    tag.className = 'blog-card-tag';
-    tag.textContent = post.tag;
-
-    const date = document.createElement('span');
-    date.textContent = formatDate(post.date);
-
-    const rt = document.createElement('span');
-    rt.textContent = post.readTime;
-
-    meta.appendChild(tag);
-    meta.appendChild(date);
-    meta.appendChild(rt);
-
-    const title = document.createElement('h3');
-    title.textContent = post.title;
-
-    const excerpt = document.createElement('p');
-    excerpt.textContent = post.excerpt;
-
-    const readMore = document.createElement('span');
-    readMore.className = 'blog-card-read';
-    readMore.textContent = post.href ? 'READ MORE →' : 'COMING SOON';
-
-    card.appendChild(meta);
-    card.appendChild(title);
-    card.appendChild(excerpt);
-    card.appendChild(readMore);
     grid.appendChild(card);
   });
 }
 
-function initBlogPage() {
-  // Canvas background (reuse same particle logic)
+function initBackground(prefersReducedMotion) {
   const canvas = document.getElementById('bg-canvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    const particles = [];
+  if (!canvas) return;
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
+  const ctx = canvas.getContext('2d');
+  const particles = [];
 
-    for (let i = 0; i < 150; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2,
-        speed: Math.random() * 0.5 + 0.1,
-        opacity: Math.random() * 0.5 + 0.1,
-      });
-    }
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
 
-    const accentColor = getComputedStyle(document.documentElement)
-      .getPropertyValue('--accent-color').trim();
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
 
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = accentColor;
-      particles.forEach(p => {
-        ctx.globalAlpha = p.opacity;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        p.y -= p.speed;
-        if (p.y < 0) p.y = canvas.height;
-      });
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(draw);
-    };
-    draw();
+  if (prefersReducedMotion) return;
+
+  for (let i = 0; i < 110; i += 1) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2,
+      speed: Math.random() * 0.4 + 0.08,
+      opacity: Math.random() * 0.45 + 0.1,
+    });
   }
 
-  // Custom cursor
+  const accentColor = getComputedStyle(document.documentElement)
+    .getPropertyValue('--accent-color')
+    .trim();
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = accentColor;
+    particles.forEach((particle) => {
+      ctx.globalAlpha = particle.opacity;
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      ctx.fill();
+      particle.y -= particle.speed;
+      if (particle.y < 0) particle.y = canvas.height;
+    });
+    ctx.globalAlpha = 1;
+    window.requestAnimationFrame(draw);
+  };
+
+  draw();
+}
+
+function initCursor(prefersReducedMotion) {
   const cursor = document.querySelector('.cursor');
   const follower = document.querySelector('.cursor-follower');
-  if (cursor && follower) {
-    document.body.classList.add('custom-cursor-active');
-    window.addEventListener('mousemove', (e) => {
-      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-      follower.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 14}px)`;
-    }, { passive: true });
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  if (!cursor || !follower || prefersReducedMotion || !hasFinePointer) {
+    document.body.classList.remove('custom-cursor-active');
+    if (cursor) cursor.hidden = true;
+    if (follower) follower.hidden = true;
+    return;
   }
 
-  // Footer year
+  document.body.classList.add('custom-cursor-active');
+
+  window.addEventListener(
+    'mousemove',
+    (event) => {
+      cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+      follower.style.transform = `translate(${event.clientX - 14}px, ${event.clientY - 14}px)`;
+    },
+    { passive: true },
+  );
+}
+
+function initBlogPage() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.toggle('reduced-motion', prefersReducedMotion);
+
+  initBackground(prefersReducedMotion);
+  initCursor(prefersReducedMotion);
+
   const yearEl = document.getElementById('copyright-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
