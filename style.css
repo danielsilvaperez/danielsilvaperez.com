@@ -364,7 +364,7 @@ h2::before {
 .repo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .repo-card {
@@ -372,17 +372,17 @@ h2::before {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 12px;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
   overflow: hidden;
 }
 
 .repo-card:hover {
-  transform: translateY(-10px) scale(1.02);
+  transform: translateY(-6px);
   border-color: var(--accent-color);
-  box-shadow: 0 10px 40px rgba(0, 255, 106, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 255, 106, 0.12);
 }
 
 .repo-card::after {
@@ -393,7 +393,7 @@ h2::before {
   width: 0;
   height: 0;
   border-style: solid;
-  border-width: 0 40px 40px 0;
+  border-width: 0 32px 32px 0;
   border-color: transparent var(--glass-border) transparent transparent;
   transition: all 0.3s ease;
 }
@@ -403,8 +403,8 @@ h2::before {
 }
 
 .repo-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
   color: var(--text-primary);
 }
 
@@ -420,9 +420,9 @@ h2::before {
 
 .repo-card p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-bottom: 1.5rem;
-  min-height: 4.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  line-height: 1.6;
 }
 
 .repo-meta {
@@ -514,24 +514,44 @@ h2::before {
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 0.65rem;
   margin-top: 2rem;
 }
 
 .skill-tag {
-  background: var(--surface-color);
+  --brand: var(--accent-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--glass-border);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
+  border-left: 3px solid var(--brand);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
+.skill-tag svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--brand);
+  transition: transform 0.3s ease;
+}
+
 .skill-tag:hover {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
+  border-color: var(--brand);
+  color: var(--brand);
+  background: rgba(255, 255, 255, 0.06);
   transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.skill-tag:hover svg {
+  transform: scale(1.15);
 }
 
 /* Terminal Bio */
@@ -1259,28 +1279,22 @@ body.modal-open {
 .repo-card {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
 }
 
 .repo-eyebrow {
   font-family: var(--font-mono);
   color: var(--accent-secondary);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.5rem;
 }
 
+/* Hide proof list on cards — shown in detail modal instead */
 .project-proof-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
+  display: none;
 }
 
-.project-proof-list li,
 .modal-proof-list li {
   position: relative;
   padding-left: 1rem;
@@ -1288,7 +1302,6 @@ body.modal-open {
   line-height: 1.6;
 }
 
-.project-proof-list li::before,
 .modal-proof-list li::before {
   content: "";
   position: absolute;
@@ -1307,11 +1320,13 @@ body.modal-open {
 
 .repo-card-footer {
   margin-top: auto;
-  gap: 1rem;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0, 255, 106, 0.08);
 }
 
 .repo-meta {
-  gap: 0.8rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
