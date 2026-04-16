@@ -537,12 +537,14 @@ h2::before {
   transition: all 0.3s ease;
 }
 
-.skill-tag svg {
+.skill-tag svg,
+.skill-tag .skill-icon {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
   color: var(--brand);
   transition: transform 0.3s ease;
+  object-fit: contain;
 }
 
 .skill-tag:hover {
@@ -553,7 +555,8 @@ h2::before {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.skill-tag:hover svg {
+.skill-tag:hover svg,
+.skill-tag:hover .skill-icon {
   transform: scale(1.15);
 }
 
