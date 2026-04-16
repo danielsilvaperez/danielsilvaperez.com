@@ -542,6 +542,46 @@ h2::before {
   --icon-filter: brightness(0) saturate(100%) invert(91%) sepia(12%) saturate(291%) hue-rotate(93deg) brightness(95%) contrast(91%);
 }
 
+.skill-tag--python {
+  --brand: #3776AB;
+}
+
+.skill-tag--rust {
+  --brand: #DEA584;
+}
+
+.skill-tag--typescript {
+  --brand: #3178C6;
+}
+
+.skill-tag--java {
+  --brand: #ED8B00;
+}
+
+.skill-tag--go {
+  --brand: #00ADD8;
+}
+
+.skill-tag--solidity {
+  --brand: #636890;
+}
+
+.skill-tag--pytorch {
+  --brand: #EE4C2C;
+}
+
+.skill-tag--lightgbm {
+  --brand: #68B030;
+}
+
+.skill-tag--docker {
+  --brand: #2496ED;
+}
+
+.skill-tag--aws {
+  --brand: #FF9900;
+}
+
 .skill-tag svg,
 .skill-tag .skill-icon {
   width: 18px;
