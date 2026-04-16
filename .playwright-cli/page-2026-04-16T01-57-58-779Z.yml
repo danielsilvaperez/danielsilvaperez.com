@@ -1,0 +1,159 @@
+- generic [active] [ref=e1]:
+  - link "Skip to flagship projects" [ref=e2]:
+    - /url: "#projects"
+  - navigation "Primary" [ref=e3]:
+    - generic [ref=e4]:
+      - link "DSP Logo" [ref=e5]:
+        - /url: "#top"
+        - img "DSP Logo" [ref=e6]
+      - generic [ref=e7]:
+        - link "PROJECTS" [ref=e8]:
+          - /url: "#projects"
+        - link "ABOUT" [ref=e9]:
+          - /url: "#about"
+        - link "BLOG" [ref=e10]:
+          - /url: blog.html
+        - link "CONTACT" [ref=e11]:
+          - /url: "#contact"
+  - banner [ref=e12]:
+    - heading "DANIEL SILVA PEREZ DANIEL SILVA PEREZ DANIEL SILVA PEREZ" [level=1] [ref=e14]
+    - paragraph [ref=e15]: AGENTIC SYSTEMS • TRADING INFRASTRUCTURE • EDGE INFERENCE RUNTIMES
+    - paragraph [ref=e16]: "I build operator-facing software where autonomy, latency, and technical judgment matter: multi-agent systems, quantitative trading infrastructure, and constrained-hardware inference."
+    - generic [ref=e17]:
+      - link "REQUEST RESUME" [ref=e18]:
+        - /url: mailto:danielsp.dev@gmail.com?subject=Resume%20request%20from%20danielsilvaperez.com
+        - img [ref=e19]
+        - text: REQUEST RESUME
+      - link "VIEW FLAGSHIP WORK" [ref=e22]:
+        - /url: "#projects"
+    - img [ref=e24]
+  - main [ref=e26]:
+    - generic [ref=e27]:
+      - heading "FLAGSHIP PROJECTS" [level=2] [ref=e28]
+      - paragraph [ref=e29]: "These are the projects that best represent my approach: choose hard problems with real constraints, make the architecture legible, and ship systems that reveal technical judgment rather than just stack familiarity."
+      - generic [ref=e30]:
+        - article [ref=e31]:
+          - paragraph [ref=e32]: Flagship 01
+          - heading "voltage-kalshi" [level=3] [ref=e33]
+          - paragraph [ref=e34]: A live Kalshi volatility stack built around streaming BTC data, feature engineering, and model-driven execution with real capital on the line.
+          - generic [ref=e35]:
+            - generic [ref=e36]:
+              - generic [ref=e37]: Python
+              - generic [ref=e38]: Real-capital trading loop
+            - button "DETAILS" [ref=e39] [cursor=pointer]
+        - article [ref=e40]:
+          - paragraph [ref=e41]: Flagship 02
+          - heading "whaleflow" [level=3] [ref=e42]
+          - paragraph [ref=e43]: A Rust-first execution system for mirroring high-signal wallets on Polymarket with low latency, deterministic handling, and operator-visible control loops.
+          - generic [ref=e44]:
+            - generic [ref=e45]:
+              - generic [ref=e46]: Rust
+              - generic [ref=e47]: Sub-second execution path
+            - button "DETAILS" [ref=e48] [cursor=pointer]
+        - article [ref=e49]:
+          - paragraph [ref=e50]: Flagship 03
+          - heading "air-runtime" [level=3] [ref=e51]
+          - paragraph [ref=e52]: An inference runtime for constrained hardware that combines speculative decoding, smart routing, and KV-cache compression to make smaller devices more useful.
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - generic [ref=e55]: Python
+              - generic [ref=e56]: Edge deployment focus
+            - button "DETAILS" [ref=e57] [cursor=pointer]
+        - article [ref=e58]:
+          - paragraph [ref=e59]: Flagship 04
+          - heading "orcha" [level=3] [ref=e60]
+          - paragraph [ref=e61]: A multi-agent orchestration layer that distributes work across Codex, Claude, Gemini, and Kimi so parallel model effort becomes a usable execution workflow.
+          - generic [ref=e62]:
+            - generic [ref=e63]:
+              - generic [ref=e64]: TypeScript
+              - generic [ref=e65]: Parallel agent coordination
+            - button "DETAILS" [ref=e66] [cursor=pointer]
+        - article [ref=e67]:
+          - paragraph [ref=e68]: Flagship 05
+          - heading "council-cli" [level=3] [ref=e69]
+          - paragraph [ref=e70]: A multi-agent coding roundtable that turns model disagreement into a visible review process for architecture, implementation planning, and technical critique.
+          - generic [ref=e71]:
+            - generic [ref=e72]:
+              - generic [ref=e73]: TypeScript
+              - generic [ref=e74]: Structured review flow
+            - button "DETAILS" [ref=e75] [cursor=pointer]
+    - generic [ref=e76]:
+      - heading "ABOUT" [level=2] [ref=e77]
+      - generic [ref=e78]:
+        - generic [ref=e79]:
+          - paragraph [ref=e80]: "I am a self-taught engineer who started building years before my first formal CS class at Miami Dade College. The throughline in my work is not a single language or domain. It is a preference for systems that have to perform under real constraints: live market data, execution latency, limited hardware, or coordination across multiple intelligent agents."
+          - paragraph [ref=e81]:
+            - strong [ref=e82]: voltage-kalshi
+            - text: ","
+            - strong [ref=e83]: whaleflow
+            - text: ", and"
+            - strong [ref=e84]: air-runtime
+            - text: "reflect that systems mindset from different angles: quantitative trading with real risk, low-latency Rust execution, and inference runtimes that make constrained devices more capable."
+            - strong [ref=e85]: orcha
+            - text: and
+            - strong [ref=e86]: council-cli
+            - text: extend the same thinking into agentic software, where the problem is no longer just calling a model, but designing usable workflows for orchestration, disagreement, and decision-making.
+          - paragraph [ref=e87]: "I care most about projects that sit between research and operations. The work I want to do is technical, ambitious, and concrete: software that helps people act faster, reason better, or run complex systems with more confidence."
+          - generic "Core technologies" [ref=e88]:
+            - generic [ref=e89]:
+              - img "Python" [ref=e90]
+              - text: Python
+            - generic [ref=e91]:
+              - img "Rust" [ref=e92]
+              - text: Rust
+            - generic [ref=e93]:
+              - img "TypeScript" [ref=e94]
+              - text: TypeScript
+            - generic [ref=e95]:
+              - img "Java" [ref=e96]
+              - text: Java
+            - generic [ref=e97]:
+              - img "Go" [ref=e98]
+              - text: Go
+            - generic [ref=e99]:
+              - img "Solidity" [ref=e100]
+              - text: Solidity
+            - generic [ref=e101]:
+              - img "PyTorch" [ref=e102]
+              - text: PyTorch
+            - generic [ref=e103]:
+              - img "LightGBM" [ref=e104]
+              - text: LightGBM
+            - generic [ref=e105]:
+              - img "Docker" [ref=e106]
+              - text: Docker
+            - generic [ref=e107]:
+              - img "AWS" [ref=e108]
+              - text: AWS
+        - generic [ref=e110]:
+          - generic [ref=e115]: ~/daniel — zsh
+          - generic [ref=e116]:
+            - generic [ref=e117]: $ whoami
+            - generic [ref=e118]: "daniel_silva_perez # systems-minded builder, CS @ MDC '27"
+    - generic [ref=e120]:
+      - heading "GET IN TOUCH" [level=2] [ref=e121]
+      - paragraph [ref=e122]: I am currently open to internships, new-grad engineering roles, and high-slope collaborations where strong systems thinking, fast learning, and product-minded implementation are valuable.
+      - generic [ref=e123]:
+        - link "Email EMAIL" [ref=e124]:
+          - /url: mailto:danielsp.dev@gmail.com
+          - img "Email" [ref=e125]
+          - text: EMAIL
+        - link "LinkedIn LINKEDIN" [ref=e126]:
+          - /url: https://linkedin.com/in/daniel-silva-perez
+          - img "LinkedIn" [ref=e127]
+          - text: LINKEDIN
+        - link "GitHub GITHUB" [ref=e128]:
+          - /url: https://github.com/danielsilvaperez
+          - img "GitHub" [ref=e129]
+          - text: GITHUB
+  - contentinfo [ref=e130]:
+    - paragraph [ref=e131]: © 2026 DANIEL SILVA PEREZ. SYSTEMS, WITH INTENT.
+  - dialog:
+    - generic:
+      - button: ×
+      - generic:
+        - heading [level=2]
+      - generic:
+        - heading [level=3]: Core challenge
+      - generic:
+        - heading [level=3]: Proof points
