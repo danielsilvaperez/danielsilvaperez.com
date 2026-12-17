@@ -4,33 +4,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daniel Silva Perez | Agentic Systems, Trading, and Inference Engineer</title>
+  <title>Daniel Silva Perez | Software Development Engineer (SDE) Intern Portfolio</title>
   <meta name="description"
-    content="Daniel Silva Perez builds agentic systems, trading infrastructure, and edge inference runtimes with a focus on real constraints, technical judgment, and operator-facing execution.">
-  <meta name="theme-color" content="#020804">
+    content="Daniel Silva Perez is a Computer Science student starting a B.A. in Computer Science at Florida International University (FIU) in Summer 2027, seeking tech-space Software Development Engineer (SDE) internships across backend systems, trading infrastructure, edge LLM inference, and multi-agent tooling.">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://danielsilvaperez.com/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <meta name="keywords" content="Agentic Systems, AI Agents, Trading Infrastructure, Edge Inference, Rust, Python, Speculative Decoding, LLM Runtimes, Quantitative Trading, ML Engineering">
+  <meta name="keywords"
+    content="Software Development Engineer Intern, SDE Internship, FIU Computer Science, Distributed Systems, Backend Engineering, Edge Inference, Multi-Agent Systems, Python, Rust, TypeScript">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danielsilvaperez.com/">
-  <meta property="og:title" content="Daniel Silva Perez — Agentic Systems, Trading, and Inference Engineer">
+  <meta property="og:title" content="Daniel Silva Perez | Software Development Engineer (SDE) Intern Portfolio">
   <meta property="og:description"
-    content="Curated proof of work across agentic systems, trading infrastructure, and edge inference runtimes.">
+    content="Interactive engineering workbench targeting tech-space SDE internships. Starting a B.A. in Computer Science at FIU in Summer 2027 after foundational CS work at MDC.">
   <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
   <meta property="og:site_name" content="Daniel Silva Perez">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Daniel Silva Perez — Agentic Systems, Trading, and Inference Engineer">
+  <meta name="twitter:title" content="Daniel Silva Perez | Software Development Engineer (SDE) Intern Portfolio">
   <meta name="twitter:description"
-    content="Curated proof of work across agentic systems, trading infrastructure, and edge inference runtimes.">
+    content="Interactive engineering workbench targeting tech-space SDE internships. Starting a B.A. in Computer Science at FIU in Summer 2027.">
   <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
 
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -39,209 +44,580 @@
       "@type": "Person",
       "name": "Daniel Silva Perez",
       "url": "https://danielsilvaperez.com/",
-      "jobTitle": "Agentic Systems & Inference Engineer",
+      "jobTitle": "Software Development Engineer Intern Candidate · Computer Science Student (FIU)",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Florida International University"
+      },
       "sameAs": [
         "https://github.com/danielsilvaperez",
         "https://linkedin.com/in/daniel-silva-perez"
       ],
-      "description": "Daniel Silva Perez builds agentic systems, trading infrastructure, and edge inference runtimes with a focus on real constraints, technical judgment, and operator-facing execution."
+      "description": "Computer Science student starting a B.A. in Computer Science at FIU in Summer 2027, seeking tech-space Software Development Engineer (SDE) internships across backend systems, trading infrastructure, edge inference, and multi-agent tooling."
     }
   </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Daniel Silva Perez Portfolio",
+      "name": "Daniel Silva Perez — SDE Internship Portfolio",
       "url": "https://danielsilvaperez.com/",
-      "description": "Curated proof of work across agentic systems, trading infrastructure, and edge inference runtimes."
+      "description": "Interactive Software Development Engineer (SDE) internship portfolio featuring system architecture inspections, edge inference and multi-agent sandboxes, and engineering build notes."
     }
   </script>
 </head>
 
-<body>
-  <a href="#projects" class="skip-link">Skip to flagship projects</a>
+<body data-page="home" data-base-path="">
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <nav class="site-nav" id="site-nav" aria-label="Primary">
-    <div class="nav-inner">
-      <a href="#top" class="nav-logo">
-        <img src="favicon.png" alt="DSP Logo">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" data-logo-link>
+        <img src="favicon.png" alt="" width="28" height="28">
+        <span>Daniel Silva Perez</span>
+        <span class="brand-tag">SDE Intern</span>
       </a>
-      <div class="nav-links">
-        <a href="#projects" class="nav-link">PROJECTS</a>
-        <a href="#about" class="nav-link">ABOUT</a>
-        <a href="blog.html" class="nav-link">BLOG</a>
-        <a href="#contact" class="nav-link">CONTACT</a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            type="button"
+            class="menu-button"
+            data-menu-toggle
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu">
+            <li><a href="#projects" data-nav-target="projects">Workbench</a></li>
+            <li><a href="#sandbox" data-nav-target="sandbox">Sandbox</a></li>
+            <li><a href="#about" data-nav-target="about">Trajectory</a></li>
+            <li><a href="blog.html" data-nav-target="blog">Blog</a></li>
+            <li><a href="#contact" data-nav-target="contact">SDE Internships</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="cmd-trigger" data-cmd-open aria-label="Open command palette">
+          <span class="cmd-trigger-label">Navigate</span>
+          <kbd>⌘K</kbd>
+        </button>
       </div>
-    </div>
-  </nav>
-
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" aria-hidden="true"></div>
-
-  <header class="hero" id="top">
-    <div class="glitch-wrapper">
-      <h1 class="glitch" data-text="DANIEL SILVA PEREZ">DANIEL SILVA PEREZ</h1>
-    </div>
-    <p class="tagline">AGENTIC SYSTEMS • TRADING INFRASTRUCTURE • EDGE INFERENCE RUNTIMES</p>
-    <p class="hero-proof">I build operator-facing software where autonomy, latency, and technical judgment matter:
-      multi-agent systems, quantitative trading infrastructure, and constrained-hardware inference.</p>
-    <div class="hero-actions">
-      <a href="mailto:danielsp.dev@gmail.com?subject=Resume%20request%20from%20danielsilvaperez.com" class="resume-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
-        REQUEST RESUME
-      </a>
-      <a href="#projects" class="secondary-btn">VIEW FLAGSHIP WORK</a>
-    </div>
-    <div class="scroll-indicator" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
-      </svg>
     </div>
   </header>
 
-  <main>
-    <section id="projects">
-      <h2>FLAGSHIP PROJECTS</h2>
-      <p class="section-intro">These are the projects that best represent my approach: choose hard problems with real
-        constraints, make the architecture legible, and ship systems that reveal technical judgment rather than just
-        stack familiarity.</p>
-      <div id="repos" class="repo-grid" aria-live="polite"></div>
-    </section>
+  <main id="main" class="main-content" tabindex="-1">
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>SDE INTERNSHIP CANDIDATE · FIU B.A. CS (SUMMER 2027)</span>
+          </p>
 
-    <section id="about">
-      <h2>ABOUT</h2>
-      <div class="about-content">
-        <div class="about-text">
-          <p>
-            I am a self-taught engineer who started building years before my first formal CS class at Miami Dade
-            College. The throughline in my work is not a single language or domain. It is a preference for systems that
-            have to perform under real constraints: live market data, execution latency, limited hardware, or
-            coordination across multiple intelligent agents.
+          <h1 class="hero-title">Daniel Silva Perez</h1>
+          <p class="hero-subtitle">Software Development Engineer (SDE) Internships · Backend, Distributed Systems &amp; Applied AI</p>
+          <p class="hero-summary">
+            Incoming transfer starting a <strong>B.A. in Computer Science at Florida International University (FIU) in Summer 2027</strong>,
+            building on foundational CS coursework at Miami Dade College (MDC) and years of shipping constraint-driven
+            software. I am targeting tech-space SDE internships where real-time reliability, latency budgets, and crisp
+            engineering judgment matter.
           </p>
-          <p>
-            <strong>voltage-kalshi</strong>, <strong>whaleflow</strong>, and <strong>air-runtime</strong> reflect that
-            systems mindset from different angles: quantitative trading with real risk, low-latency Rust execution, and
-            inference runtimes that make constrained devices more capable. <strong>orcha</strong> and
-            <strong>council-cli</strong> extend the same thinking into agentic software, where the problem is no longer
-            just calling a model, but designing usable workflows for orchestration, disagreement, and decision-making.
-          </p>
-          <p>
-            I care most about projects that sit between research and operations. The work I want to do is technical,
-            ambitious, and concrete: software that helps people act faster, reason better, or run complex systems with
-            more confidence.
-                 <div class="skill-tags" aria-label="Core technologies">
-            <span class="skill-tag skill-tag--python skill-tag--muted-icon">
-              <img src="icons/python.svg" alt="Python" class="skill-icon">
-              Python
-            </span>
-            <span class="skill-tag skill-tag--rust skill-tag--muted-icon">
-              <img src="icons/rust.png" alt="Rust" class="skill-icon">
-              Rust
-            </span>
-            <span class="skill-tag skill-tag--typescript skill-tag--muted-icon">
-              <img src="icons/typescript.svg" alt="TypeScript" class="skill-icon">
-              TypeScript
-            </span>
-            <span class="skill-tag skill-tag--java">
-              <img src="icons/java.svg" alt="Java" class="skill-icon">
-              Java
-            </span>
-            <span class="skill-tag skill-tag--go skill-tag--muted-icon">
-              <img src="icons/go.png" alt="Go" class="skill-icon">
-              Go
-            </span>
-            <span class="skill-tag skill-tag--solidity skill-tag--muted-icon">
-              <img src="icons/solidity.svg" alt="Solidity" class="skill-icon">
-              Solidity
-            </span>
-            <span class="skill-tag skill-tag--pytorch">
-              <img src="icons/pytorch.png" alt="PyTorch" class="skill-icon">
-              PyTorch
-            </span>
-            <span class="skill-tag skill-tag--lightgbm">
-              <img src="icons/lightgbm.svg" alt="LightGBM" class="skill-icon">
-              LightGBM
-            </span>
-            <span class="skill-tag skill-tag--docker">
-              <img src="icons/docker.svg" alt="Docker" class="skill-icon">
-              Docker
-            </span>
-            <span class="skill-tag skill-tag--aws">
-              <img src="icons/aws.svg" alt="AWS" class="skill-icon">
-              AWS
-            </span>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Workbench</a>
+            <a
+              href="mailto:danielsp.dev@gmail.com?subject=SDE%20Internship%20Inquiry%20%E2%80%94%20Daniel%20Silva%20Perez"
+              class="btn btn-secondary"
+            >
+              Request SDE Internship Resume
+            </a>
+            <button type="button" class="btn btn-ghost" data-copy-email>
+              <span data-copy-label>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-facts" aria-label="Candidate snapshot">
+            <div class="hero-fact">
+              <span class="hero-fact-label">Target Role</span>
+              <span class="hero-fact-value">Tech-Space SDE Internships</span>
+            </div>
+            <div class="hero-fact">
+              <span class="hero-fact-label">Incoming Degree</span>
+              <span class="hero-fact-value">FIU B.A. CS · Summer 2027</span>
+            </div>
+            <div class="hero-fact">
+              <span class="hero-fact-label">Shipped Proof</span>
+              <span class="hero-fact-value">5 Systems · 3 Build Notes</span>
+            </div>
           </div>
         </div>
-        <div class="about-visual">
-          <div class="terminal-bio">
-            <div class="terminal-header">
-              <span class="terminal-dot dot-red"></span>
-              <span class="terminal-dot dot-yellow"></span>
-              <span class="terminal-dot dot-green"></span>
-              <span class="terminal-title">~/daniel — zsh</span>
+
+        <aside class="signal-lens" aria-label="Interactive System Signal Lens">
+          <div class="signal-lens-head">
+            <span class="signal-lens-title">System Signal Lens</span>
+            <div class="lens-tabs" id="lens-tabs" role="tablist" aria-label="Select system architecture">
+              <button type="button" class="lens-tab" role="tab" id="lens-tab-voltage-kalshi" aria-selected="true" data-lens-id="voltage-kalshi">voltage-kalshi</button>
+              <button type="button" class="lens-tab" role="tab" id="lens-tab-air-runtime" aria-selected="false" tabindex="-1" data-lens-id="air-runtime">air-runtime</button>
+              <button type="button" class="lens-tab" role="tab" id="lens-tab-orcha" aria-selected="false" tabindex="-1" data-lens-id="orcha">orcha</button>
             </div>
-            <div class="terminal-body" id="terminal-body" aria-live="polite"></div>
+          </div>
+
+          <p class="lens-subtitle" id="lens-subtitle">Live Kraken WS + Kalshi orderbook → calibrated volatility sizing</p>
+
+          <div class="lens-nodes" id="lens-nodes" role="group" aria-label="Pipeline stages">
+            <button type="button" class="lens-node is-selected" data-node-id="ingest" aria-pressed="true">
+              <span class="lens-node-step">Stage 01</span>
+              <span class="lens-node-title">Dual WS Ingest</span>
+              <span class="lens-node-metric">&lt;500ms freshness gate</span>
+            </button>
+            <button type="button" class="lens-node" data-node-id="features" aria-pressed="false">
+              <span class="lens-node-step">Stage 02</span>
+              <span class="lens-node-title">Rolling Feature Engine</span>
+              <span class="lens-node-metric">5m / 15m / 1h windows</span>
+            </button>
+            <button type="button" class="lens-node" data-node-id="ensemble" aria-pressed="false">
+              <span class="lens-node-step">Stage 03</span>
+              <span class="lens-node-title">LightGBM + PatchTST</span>
+              <span class="lens-node-metric">~0.55 / 0.45 blend</span>
+            </button>
+            <button type="button" class="lens-node" data-node-id="execution" aria-pressed="false">
+              <span class="lens-node-step">Stage 04</span>
+              <span class="lens-node-title">Serialized Risk Queue</span>
+              <span class="lens-node-metric">10 req/s max throttle</span>
+            </button>
+          </div>
+
+          <div class="lens-detail" id="lens-detail" aria-live="polite">
+            <strong class="lens-detail-title" id="lens-detail-title">01 · Dual WS Ingest — &lt;500ms freshness gate</strong>
+            <p class="lens-detail-body" id="lens-detail-body">
+              Streams 1m/5m Kraken XBT/USD candles and Kalshi orderbook ticks with heartbeat tracking, exponential-backoff reconnects, and REST candle backfill.
+            </p>
+          </div>
+
+          <p class="lens-constraint" id="lens-constraint">
+            Constraint: Drop inference whenever orderbook state lags &gt;500ms and serialize every order state mutation.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Engineering Workbench</p>
+          <h2 class="section-title">Flagship Systems &amp; Architecture</h2>
+          <p class="section-intro">
+            Five production-minded projects built under explicit real-world constraints — live orderbook latency,
+            deterministic Rust execution, 8GB edge VRAM limits, and fault-tolerant multi-model orchestration. Inspect
+            any system for its stage-by-stage dataflow, failure modes, and build notes.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="project-filters" role="group" aria-label="Filter flagship systems by domain">
+            <button type="button" class="filter-pill" data-category="all" aria-pressed="true">All Systems (5)</button>
+            <button type="button" class="filter-pill" data-category="trading" aria-pressed="false">Trading &amp; Execution</button>
+            <button type="button" class="filter-pill" data-category="ai-infra" aria-pressed="false">AI Infrastructure</button>
+            <button type="button" class="filter-pill" data-category="tooling" aria-pressed="false">Multi-Agent Tooling</button>
+          </div>
+          <p class="filter-status" id="filter-status" aria-live="polite">Showing 5 of 5 systems</p>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive Systems Sandbox</p>
+          <h2 class="section-title">Explore the Engineering Tradeoffs Live</h2>
+          <p class="section-intro">
+            Adjust real architectural parameters from <strong>air-runtime</strong> and <strong>orcha</strong> to inspect
+            how KV-cache bounds, speculative draft lengths, and fault-tolerant dispatch behave under stress.
+          </p>
+        </div>
+
+        <div class="sandbox-shell">
+          <div class="tablist" id="sandbox-tablist" role="tablist" aria-label="Interactive systems simulation labs">
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              id="sandbox-tab-air"
+              aria-selected="true"
+              data-sandbox-tab="air"
+            >
+              air-runtime · Edge Inference &amp; KV-Cache Lab
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              id="sandbox-tab-orcha"
+              aria-selected="false"
+              tabindex="-1"
+              data-sandbox-tab="orcha"
+            >
+              orcha · Multi-Agent Dispatch &amp; Divergence Lab
+            </button>
+          </div>
+
+          <p class="sandbox-disclaimer">
+            Conceptual engineering simulation grounded in documented benchmarks and architectural mechanics from the build notes — not a live remote runtime.
+          </p>
+
+          <div id="sandbox-panel-air" role="tabpanel" aria-labelledby="sandbox-tab-air" tabindex="0">
+            <div class="sandbox-grid">
+              <div class="sandbox-controls">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="sim-context">Context Length (Tokens)</label>
+                    <span class="control-value" id="sim-context-val">4,096 tok</span>
+                  </div>
+                  <input id="sim-context" type="range" min="1024" max="16384" step="512" value="4096">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="sim-draft-k">Speculative Draft Length (K)</label>
+                    <span class="control-value" id="sim-draft-k-val">K = 4</span>
+                  </div>
+                  <input id="sim-draft-k" type="range" min="1" max="8" step="1" value="4">
+                </div>
+
+                <label class="toggle-control" for="sim-routing">
+                  <input id="sim-routing" type="checkbox" checked>
+                  <span>Smart Query Routing (3-tier 60% Tier 0 / 30% Tier 1 / 10% Tier 2)</span>
+                </label>
+
+                <label class="toggle-control" for="sim-sink-kv">
+                  <input id="sim-sink-kv" type="checkbox" checked>
+                  <span>SinkKVCache + Pruning (4 sinks + 512 sliding window + 25% head prune)</span>
+                </label>
+              </div>
+
+              <div class="telemetry-panel" aria-live="polite">
+                <div class="telemetry-grid">
+                  <div class="metric-card">
+                    <span class="metric-label">Mixed Throughput</span>
+                    <span class="metric-value" id="sim-throughput">48.2 tok/s</span>
+                    <span class="metric-note" id="sim-speedup-note">2.8x vs dense 7B baseline (17.0 tok/s)</span>
+                    <div class="meter-track" aria-hidden="true">
+                      <div class="meter-fill" id="sim-throughput-meter"></div>
+                    </div>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">Peak KV Memory</span>
+                    <span class="metric-value" id="sim-kv-mem">198 MB</span>
+                    <span class="metric-note" id="sim-kv-note">O(window_size) cap vs 2,048 MB unpruned</span>
+                    <div class="meter-track" aria-hidden="true">
+                      <div class="meter-fill" id="sim-kv-meter"></div>
+                    </div>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">8GB Shared-VRAM Headroom</span>
+                    <span class="metric-value" id="sim-vram-headroom">3.12 GB</span>
+                    <span class="metric-note" id="sim-vram-note">4.88 GB total footprint (4.68 GB weights + KV)</span>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">Edge OOM Risk</span>
+                    <span class="status-pill is-ok" id="sim-oom-pill">SAFE · CO-RESIDENT</span>
+                    <span class="metric-note" id="sim-oom-note">Fits cleanly within 8GB Jetson Orin budget</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sandbox-panel-orcha" role="tabpanel" aria-labelledby="sandbox-tab-orcha" hidden>
+            <div class="sandbox-grid">
+              <div class="sandbox-controls">
+                <div class="control-group">
+                  <label class="control-label-row" for="orcha-scenario">Engineering Dispatch Scenario</label>
+                  <select id="orcha-scenario" class="sandbox-select">
+                    <option value="async-queue">Async Order Queue Refactor (voltage-kalshi)</option>
+                    <option value="kv-eviction">KV Eviction &amp; Attention Sink Strategy (air-runtime)</option>
+                    <option value="staleness-guard">Orderbook Staleness Gate &amp; Backfill (trading-core)</option>
+                  </select>
+                </div>
+
+                <label class="toggle-control" for="orcha-fault-gemini">
+                  <input id="orcha-fault-gemini" type="checkbox">
+                  <span>Inject Fault: Throttle Gemini (HTTP 429)</span>
+                </label>
+
+                <label class="toggle-control" for="orcha-fault-kimi">
+                  <input id="orcha-fault-kimi" type="checkbox">
+                  <span>Inject Fault: Timeout Kimi Worker (&gt;12s)</span>
+                </label>
+
+                <button type="button" class="btn btn-primary" id="orcha-run-btn">Run Dispatch Trace</button>
+              </div>
+
+              <div class="telemetry-panel" aria-live="polite">
+                <div class="telemetry-grid">
+                  <div class="metric-card">
+                    <span class="metric-label">Settled Workers</span>
+                    <span class="metric-value" id="orcha-settled-count">4 / 4 fulfilled</span>
+                    <span class="metric-note" id="orcha-settled-note">Promise.allSettled preserves healthy siblings</span>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">Pairwise Divergence</span>
+                    <span class="metric-value" id="orcha-divergence-val">0.68</span>
+                    <span class="metric-note" id="orcha-divergence-note">Threshold &gt; 0.60 triggers synthesis loop</span>
+                    <div class="meter-track" aria-hidden="true">
+                      <div class="meter-fill is-warn" id="orcha-divergence-meter"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="trace-list" id="orcha-trace-list"></ul>
+
+                <div class="divergence-banner is-divergent" id="orcha-divergence-banner">
+                  <strong id="orcha-banner-title">Synthesis Flagged (Divergence 0.68 &gt; 0.60)</strong>
+                  <p class="trace-summary" id="orcha-banner-body">
+                    Codex and Claude disagree on lock granularity vs actor channels — routing into council-cli Round 1 critique rather than collapsing to one answer.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="contact-container">
-        <h2>GET IN TOUCH</h2>
-        <p>I am currently open to internships, new-grad engineering roles, and high-slope collaborations where strong
-          systems thinking, fast learning, and product-minded implementation are valuable.</p>
-        <div class="contact-links">
-          <a href="mailto:danielsp.dev@gmail.com" class="contact-link">
-            <img src="icons/email2.png" alt="Email" class="contact-icon" width="24" height="24">
-            EMAIL
-          </a>
-          <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener" class="contact-link">
-            <img src="icons/linkedin2.png" alt="LinkedIn" class="contact-icon" width="24" height="24">
-            LINKEDIN
-          </a>
-          <a href="https://github.com/danielsilvaperez" target="_blank" rel="noopener" class="contact-link">
-            <img src="icons/github2.png" alt="GitHub" class="contact-icon" width="24" height="24">
-            GITHUB
-          </a>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Academic Trajectory &amp; Engineering Stack</p>
+          <h2 class="section-title">FIU Summer 2027, Foundation &amp; Tooling in Context</h2>
+          <p class="section-intro">
+            Combining formal Computer Science study — starting a <strong>B.A. in Computer Science at Florida International University (FIU) in Summer 2027</strong>
+            following foundational CS coursework at Miami Dade College (MDC) — with hands-on systems building across live trading, edge runtimes, and AI tooling.
+          </p>
+        </div>
+
+        <div class="timeline-grid" aria-label="Academic and builder timeline">
+          <article class="timeline-card is-incoming">
+            <span class="timeline-period">Summer 2027 — Incoming</span>
+            <h3 class="timeline-institution">Florida International University (FIU)</h3>
+            <p class="timeline-program">B.A. in Computer Science</p>
+            <p class="timeline-summary">
+              Starting a B.A. in Computer Science at FIU in Summer 2027, bringing production-minded systems experience
+              into tech-space Software Development Engineer (SDE) internships.
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <span class="timeline-period">Foundation — Prior</span>
+            <h3 class="timeline-institution">Miami Dade College (MDC) &amp; Self-Taught</h3>
+            <p class="timeline-program">Computer Science Coursework</p>
+            <p class="timeline-summary">
+              Built live trading stacks, Rust execution engines, edge inference runtimes, and multi-agent developer
+              tools alongside foundational CS coursework at MDC.
+            </p>
+          </article>
+        </div>
+
+        <div class="about-workbench-grid">
+          <div class="skills-panel">
+            <div>
+              <h3 class="project-title">Interactive Stack Matrix</h3>
+              <p class="metric-note">Select a technology to inspect where it runs in real systems or coursework.</p>
+            </div>
+
+            <div class="skills-matrix" id="skills-matrix" role="group" aria-label="Core engineering technologies"></div>
+
+            <div class="skill-detail-card" id="skill-detail" aria-live="polite">
+              <strong class="skill-detail-title" id="skill-detail-title">Python</strong>
+              <p class="skill-detail-context" id="skill-detail-context">
+                Async WebSocket ingestion, quantitative feature pipelines, speculative decoding runtimes, and ML training loops in voltage-kalshi and air-runtime.
+              </p>
+              <div id="skill-detail-action-wrap">
+                <button type="button" class="btn btn-secondary" id="skill-filter-btn">Filter Matching Projects (2)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="terminal-shell" aria-label="Interactive portfolio CLI terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot dot-red" aria-hidden="true"></span>
+              <span class="terminal-dot dot-yellow" aria-hidden="true"></span>
+              <span class="terminal-dot dot-green" aria-hidden="true"></span>
+              <span class="terminal-title">~/daniel — sde-intern-cli</span>
+            </div>
+
+            <div class="terminal-output-area" id="terminal-output" aria-live="polite"></div>
+
+            <div class="terminal-chips" aria-label="Quick terminal commands">
+              <button type="button" class="terminal-chip" data-terminal-cmd="whoami">whoami</button>
+              <button type="button" class="terminal-chip" data-terminal-cmd="education">education</button>
+              <button type="button" class="terminal-chip" data-terminal-cmd="projects">projects</button>
+              <button type="button" class="terminal-chip" data-terminal-cmd="stack">stack</button>
+              <button type="button" class="terminal-chip" data-terminal-cmd="internship">internship</button>
+              <button type="button" class="terminal-chip" data-terminal-cmd="help">help</button>
+              <button type="button" class="terminal-chip" data-terminal-cmd="clear">clear</button>
+            </div>
+
+            <form class="terminal-form" id="terminal-form">
+              <label for="terminal-input" class="visually-hidden">Enter terminal command</label>
+              <span class="terminal-prompt" aria-hidden="true">$</span>
+              <input
+                id="terminal-input"
+                class="terminal-input"
+                type="text"
+                placeholder="Type a command (help, education, projects, internship)..."
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <p class="section-eyebrow">SDE Internship Availability</p>
+          <h2 class="section-title">Seeking Tech-Space Software Development Engineer Internships</h2>
+          <p class="contact-copy">
+            Available for Software Development Engineer (SDE) internships on backend, distributed systems, infrastructure,
+            or applied AI engineering teams. Starting a B.A. in Computer Science at FIU in Summer 2027 — happy to share
+            a resume, walk through repository tradeoffs, or discuss upcoming internship cohorts.
+          </p>
+
+          <div class="contact-actions">
+            <a
+              href="mailto:danielsp.dev@gmail.com?subject=SDE%20Internship%20Inquiry%20%E2%80%94%20Daniel%20Silva%20Perez"
+              class="btn btn-primary"
+            >
+              <img src="icons/email2.png" alt="" class="contact-icon" width="18" height="18">
+              <span>Request SDE Internship Resume</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-copy-email>
+              <span data-copy-label>Copy Email</span>
+            </button>
+            <a
+              href="https://linkedin.com/in/daniel-silva-perez"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              <img src="icons/linkedin2.png" alt="" class="contact-icon" width="18" height="18">
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/danielsilvaperez"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              <img src="icons/github2.png" alt="" class="contact-icon" width="18" height="18">
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; <span id="copyright-year"></span> DANIEL SILVA PEREZ. SYSTEMS, WITH INTENT.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="copyright-year"></span> Daniel Silva Perez · SDE Internship Portfolio · FIU B.A. CS (Summer 2027)</p>
+      <div class="footer-links">
+        <a href="#projects">Workbench</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="blog.html">Blog</a>
+        <a href="https://github.com/danielsilvaperez" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
   </footer>
 
-  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true"
-    aria-labelledby="modal-name">
-    <div class="modal-card">
-      <button class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
-      <div class="modal-header">
-        <h2 class="modal-repo-name" id="modal-name"></h2>
-        <div class="modal-stats" id="modal-stats"></div>
+  <dialog id="project-dialog" closedby="any" aria-labelledby="project-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div>
+          <p class="project-eyebrow" id="project-dialog-eyebrow"></p>
+          <h2 id="project-dialog-title" class="dialog-title"></h2>
+        </div>
+        <button type="button" class="dialog-close" id="project-dialog-close" aria-label="Close architecture inspector">&times;</button>
       </div>
-      <p class="modal-description" id="modal-description"></p>
-      <div class="modal-section">
-        <h3 class="modal-subheading">Core challenge</h3>
-        <p class="modal-challenge" id="modal-challenge"></p>
-      </div>
-      <div class="modal-section">
-        <h3 class="modal-subheading">Proof points</h3>
-        <ul class="modal-proof-list" id="modal-proof"></ul>
-      </div>
-      <div class="modal-topics" id="modal-topics"></div>
-      <div class="modal-actions" id="modal-actions"></div>
-    </div>
-  </div>
 
-  <script src="script.js"></script>
+      <div class="dialog-badges" id="project-dialog-badges"></div>
+      <p class="project-summary" id="project-dialog-summary"></p>
+
+      <div class="tablist" id="project-dialog-tablist" role="tablist" aria-label="Project architecture views">
+        <button type="button" class="tab-btn" role="tab" id="dialog-tab-flow" aria-selected="true" data-dialog-tab="flow">Architecture Flow</button>
+        <button type="button" class="tab-btn" role="tab" id="dialog-tab-failures" aria-selected="false" tabindex="-1" data-dialog-tab="failures">Failure Modes</button>
+        <button type="button" class="tab-btn" role="tab" id="dialog-tab-proof" aria-selected="false" tabindex="-1" data-dialog-tab="proof">Proof &amp; Links</button>
+      </div>
+
+      <div id="dialog-panel-flow" role="tabpanel" aria-labelledby="dialog-tab-flow" tabindex="0">
+        <div class="tabpanel-body">
+          <p class="metric-note" id="project-dialog-challenge"></p>
+          <ol class="flow-steps" id="project-dialog-flow"></ol>
+        </div>
+      </div>
+
+      <div id="dialog-panel-failures" role="tabpanel" aria-labelledby="dialog-tab-failures" hidden>
+        <div class="tabpanel-body">
+          <ul class="failure-list" id="project-dialog-failures"></ul>
+        </div>
+      </div>
+
+      <div id="dialog-panel-proof" role="tabpanel" aria-labelledby="dialog-tab-proof" hidden>
+        <div class="tabpanel-body">
+          <ul class="project-proof-list" id="project-dialog-proof"></ul>
+          <div class="project-topics" id="project-dialog-topics"></div>
+        </div>
+      </div>
+
+      <div class="dialog-actions" id="project-dialog-actions"></div>
+    </div>
+  </dialog>
+
+  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-labelledby="cmd-title">
+    <div class="dialog-surface cmd-surface">
+      <div class="cmd-header">
+        <h2 id="cmd-title" class="cmd-title">Command Palette</h2>
+        <button type="button" class="dialog-close" id="cmd-close" aria-label="Close command palette">&times;</button>
+      </div>
+      <div class="cmd-search-wrap">
+        <label for="cmd-input" class="visually-hidden">Filter commands, projects, and build notes</label>
+        <input
+          id="cmd-input"
+          class="cmd-input"
+          type="text"
+          role="searchbox"
+          placeholder="Jump to project, sandbox, FIU timeline, or build note..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Command palette actions"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="script.js"></script>
 </body>
 
 </html>

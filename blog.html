@@ -3,81 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daniel Silva Perez | Writing</title>
-  <meta name="description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems by Daniel Silva Perez.">
-  <meta name="theme-color" content="#020804">
+  <title>Engineering Notes | Daniel Silva Perez — SDE Internship Portfolio</title>
+  <meta name="description" content="Systems engineering build notes on quantitative trading infrastructure, edge LLM inference, and multi-agent tooling by Daniel Silva Perez — incoming FIU B.A. in Computer Science (Summer 2027) seeking tech-space SDE internships.">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://danielsilvaperez.com/blog.html">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <meta name="keywords" content="AI Blog, Machine Learning Engineering, System Design, Autonomous Agents, Edge AI, Distributed Systems">
+  <meta name="keywords" content="Software Development Engineer Intern, SDE Internship, FIU Computer Science, Engineering Notes, Distributed Systems, Trading Infrastructure, Edge Inference, Multi-Agent Systems">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danielsilvaperez.com/blog.html">
-  <meta property="og:title" content="Daniel Silva Perez — Writing on Systems and AI">
-  <meta property="og:description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
+  <meta property="og:title" content="Engineering Notes | Daniel Silva Perez — SDE Internship Portfolio">
+  <meta property="og:description" content="Technical build notes on trading infrastructure, edge LLM inference, and multi-agent orchestration by Daniel Silva Perez (FIU B.A. CS Summer 2027, seeking SDE internships).">
   <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
   <meta property="og:site_name" content="Daniel Silva Perez">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Daniel Silva Perez — Writing on Systems and AI">
-  <meta name="twitter:description" content="Writing on autonomous agents, trading infrastructure, edge AI, and distributed systems.">
+  <meta name="twitter:title" content="Engineering Notes | Daniel Silva Perez — SDE Internship Portfolio">
+  <meta name="twitter:description" content="Technical build notes on trading infrastructure, edge LLM inference, and multi-agent orchestration by Daniel Silva Perez (FIU B.A. CS Summer 2027, seeking SDE internships).">
   <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
 
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Blog",
-      "name": "Daniel Silva Perez Blog",
+      "name": "Engineering Notes — Daniel Silva Perez",
       "url": "https://danielsilvaperez.com/blog.html",
-      "description": "Technical notes on autonomous systems, trading infrastructure, edge AI, and runtime design by Daniel Silva Perez."
+      "description": "Technical build notes on trading infrastructure, edge LLM inference, and multi-agent tooling by Daniel Silva Perez (FIU B.A. in Computer Science starting Summer 2027, seeking tech-space SDE internships).",
+      "author": {
+        "@type": "Person",
+        "name": "Daniel Silva Perez",
+        "url": "https://danielsilvaperez.com/"
+      }
     }
   </script>
 </head>
-<body>
-  <a href="#blog-grid" class="skip-link">Skip to articles</a>
+<body data-page="blog" data-base-path="">
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <nav class="site-nav visible" id="site-nav" aria-label="Primary">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">
-        <img src="favicon.png" alt="DSP Logo">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" data-logo-link>
+        <img src="favicon.png" alt="" width="28" height="28">
+        <span>Daniel Silva Perez</span>
+        <span class="brand-tag">SDE Intern</span>
       </a>
-      <div class="nav-links">
-        <a href="index.html#projects" class="nav-link">PROJECTS</a>
-        <a href="index.html#about" class="nav-link">ABOUT</a>
-        <a href="blog.html" class="nav-link" aria-current="page">BLOG</a>
-        <a href="index.html#contact" class="nav-link">CONTACT</a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            type="button"
+            class="menu-button"
+            data-menu-toggle
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu">
+            <li><a href="index.html#projects" data-nav-target="projects">Workbench</a></li>
+            <li><a href="index.html#sandbox" data-nav-target="sandbox">Sandbox</a></li>
+            <li><a href="index.html#about" data-nav-target="about">Trajectory</a></li>
+            <li><a href="blog.html" data-nav-target="blog" aria-current="page">Blog</a></li>
+            <li><a href="index.html#contact" data-nav-target="contact">SDE Internships</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="cmd-trigger" data-cmd-open aria-label="Open command palette">
+          <span class="cmd-trigger-label">Navigate</span>
+          <kbd>⌘K</kbd>
+        </button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" aria-hidden="true"></div>
-
-  <div class="blog-hero">
+  <main id="main" tabindex="-1" class="container blog-shell">
     <a href="index.html" class="back-link">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M12 5l-7 7 7 7" />
       </svg>
-      BACK TO PORTFOLIO
+      Back to SDE Portfolio
     </a>
-    <h1>WRITING</h1>
-    <p>Technical notes on autonomous systems, trading infrastructure, edge AI, and runtime design.</p>
 
-    <div class="blog-grid" id="blog-grid" aria-live="polite"></div>
-  </div>
+    <header class="blog-header">
+      <span class="section-eyebrow">BUILD NOTES &amp; POSTMORTEMS</span>
+      <h1>Engineering Notes</h1>
+      <p>
+        Deep-dive architecture notes on live volatility trading pipelines, constrained-hardware LLM inference, and
+        fault-tolerant multi-agent orchestration — written by Daniel Silva Perez (starting B.A. in Computer Science at
+        FIU in Summer 2027, seeking tech-space SDE internships).
+      </p>
+    </header>
 
-  <footer>
-    <p>&copy; <span id="copyright-year"></span> DANIEL SILVA PEREZ. BUILT WITH INTENT.</p>
+    <search class="blog-controls" aria-label="Filter engineering notes">
+      <div class="blog-search-row">
+        <div class="blog-search-wrap">
+          <label for="blog-search" class="blog-search-label">Search build notes</label>
+          <input
+            type="search"
+            id="blog-search"
+            class="blog-search-input"
+            placeholder="Filter by title, runtime, LightGBM, KV-cache, orcha..."
+            autocomplete="off"
+          >
+        </div>
+        <span id="blog-count" class="filter-status" aria-live="polite"></span>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter by topic">
+        <button type="button" class="filter-pill" data-topic="ALL" aria-pressed="true">All</button>
+        <button type="button" class="filter-pill" data-topic="TRADING" aria-pressed="false">Trading</button>
+        <button type="button" class="filter-pill" data-topic="EDGE AI" aria-pressed="false">Edge AI</button>
+        <button type="button" class="filter-pill" data-topic="AI AGENTS" aria-pressed="false">AI Agents</button>
+      </div>
+    </search>
+
+    <div class="blog-grid" id="blog-grid"></div>
+
+    <section class="author-cta-card" aria-labelledby="blog-cta-title">
+      <span class="section-eyebrow">SDE INTERNSHIP CANDIDATE · FIU B.A. CS (SUMMER 2027)</span>
+      <h2 id="blog-cta-title">Hiring Software Development Engineer Interns?</h2>
+      <p class="contact-copy">
+        I am starting my B.A. in Computer Science at Florida International University (FIU) in Summer 2027 after
+        completing foundational CS coursework at Miami Dade College (MDC) and shipping backend, inference, and
+        multi-agent systems. I am actively targeting tech-space SDE internships.
+      </p>
+      <div class="author-cta-actions">
+        <a
+          href="mailto:danielsp.dev@gmail.com?subject=SDE%20Internship%20Inquiry%20%E2%80%94%20Daniel%20Silva%20Perez"
+          class="btn btn-primary"
+          data-mailto-sde
+        >
+          Email About SDE Internships
+        </a>
+        <button type="button" class="btn btn-secondary" data-copy-email>
+          <span data-copy-label>Copy Email</span>
+        </button>
+        <a href="index.html#projects" class="btn btn-ghost">Explore Engineering Workbench</a>
+        <a href="https://github.com/danielsilvaperez" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+        <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="copyright-year"></span> Daniel Silva Perez · SDE Internship Portfolio · FIU B.A. CS (Summer 2027).</p>
+      <div class="footer-links">
+        <a href="index.html#projects">Workbench</a>
+        <a href="index.html#sandbox">Sandbox</a>
+        <a href="blog.html">Blog</a>
+        <a href="https://github.com/danielsilvaperez" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
   </footer>
 
-  <script src="blog.js"></script>
+  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-labelledby="cmd-title">
+    <div class="dialog-surface cmd-surface">
+      <div class="cmd-header">
+        <h2 id="cmd-title" class="cmd-title">Command Palette</h2>
+        <button type="button" class="dialog-close" id="cmd-close" aria-label="Close command palette">×</button>
+      </div>
+      <div class="cmd-search-wrap">
+        <label for="cmd-input" class="visually-hidden">Filter commands, projects, and build notes</label>
+        <input
+          id="cmd-input"
+          class="cmd-input"
+          type="text"
+          placeholder="Jump to project, sandbox, FIU timeline, or build note..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Command palette actions"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="blog.js"></script>
 </body>
 </html>

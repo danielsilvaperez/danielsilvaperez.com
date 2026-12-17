@@ -2,17 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://danielsilvaperez.com/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://danielsilvaperez.com/blog.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://danielsilvaperez.com/blog/trading-core.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://danielsilvaperez.com/blog/adaptive-inference.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://danielsilvaperez.com/blog/agent-orcha.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

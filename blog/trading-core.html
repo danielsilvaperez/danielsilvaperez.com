@@ -3,22 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot | Danny</title>
-  <meta name="description" content="How I built voltage-kalshi: a LightGBM + PatchTST Transformer ensemble on live Kraken WebSocket data, deployed with real capital on Kalshi.">
-  <meta property="og:title" content="Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot">
-  <meta property="og:description" content="How I built a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data, deployed with real capital on Kalshi.">
-  <meta property="og:url" content="https://danielsilvaperez.com/blog/trading-core.html">
-  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#020804">
+  <title>Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot | Daniel Silva Perez</title>
+  <meta name="description" content="How Daniel Silva Perez built voltage-kalshi: a LightGBM + PatchTST Transformer ensemble on live Kraken WebSocket data, deployed with real capital on Kalshi. Written by an incoming FIU CS student (Summer 2027) targeting tech-space SDE internships.">
+  <meta name="keywords" content="Software Development Engineer Intern, SDE Internship, FIU Computer Science, Kalshi BTC Bot, Bitcoin Volatility, LightGBM, PatchTST, Time Series, Quantitative Trading, voltage-kalshi, Kraken WebSocket">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://danielsilvaperez.com/blog/trading-core.html">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../favicon.png">
-  <meta name="keywords" content="Kalshi BTC Bot, Bitcoin Volatility, LightGBM, PatchTST, Time Series, Quantitative Trading, voltage-kalshi, Kraken WebSocket">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot | Daniel Silva Perez">
+  <meta property="og:description" content="How Daniel Silva Perez built a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data, deployed with real capital on Kalshi.">
+  <meta property="og:url" content="https://danielsilvaperez.com/blog/trading-core.html">
+  <meta property="og:image" content="https://danielsilvaperez.com/og-image.png">
   <meta property="og:site_name" content="Daniel Silva Perez">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot | Daniel Silva Perez">
+  <meta name="twitter:description" content="How Daniel Silva Perez built a LightGBM + PatchTST Transformer ensemble running on live Kraken WebSocket data, deployed with real capital on Kalshi.">
+  <meta name="twitter:image" content="https://danielsilvaperez.com/og-image.png">
+
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="../style.css">
 
   <script type="application/ld+json">
@@ -26,10 +37,11 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot",
-      "description": "How I built voltage-kalshi: a LightGBM + PatchTST Transformer ensemble on live Kraken WebSocket data, deployed with real capital on Kalshi.",
+      "description": "How Daniel Silva Perez built voltage-kalshi: a LightGBM + PatchTST Transformer ensemble on live Kraken WebSocket data, deployed with real capital on Kalshi.",
       "author": {
         "@type": "Person",
-        "name": "Daniel Silva Perez"
+        "name": "Daniel Silva Perez",
+        "url": "https://danielsilvaperez.com/"
       },
       "datePublished": "2026-03-18",
       "url": "https://danielsilvaperez.com/blog/trading-core.html",
@@ -37,36 +49,64 @@
     }
   </script>
 </head>
-<body>
-  <nav class="site-nav visible">
-    <div class="nav-inner">
-      <a href="../index.html" class="nav-logo">
-        <img src="../favicon.png" alt="DSP Logo">
+<body data-page="article" data-base-path="../">
+  <div id="read-progress" class="reading-progress" aria-hidden="true"></div>
+  <a href="#article-main" class="skip-link">Skip to article</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" data-logo-link>
+        <img src="../favicon.png" alt="" width="28" height="28">
+        <span>Daniel Silva Perez</span>
+        <span class="brand-tag">SDE Intern</span>
       </a>
-      <div class="nav-links">
-        <a href="../index.html#projects" class="nav-link">PROJECTS</a>
-        <a href="../index.html#about" class="nav-link">ABOUT</a>
-        <a href="../blog.html" class="nav-link">BLOG</a>
-        <a href="../index.html#contact" class="nav-link">CONTACT</a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            type="button"
+            class="menu-button"
+            data-menu-toggle
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu">
+            <li><a href="../index.html#projects" data-nav-target="projects">Workbench</a></li>
+            <li><a href="../index.html#sandbox" data-nav-target="sandbox">Sandbox</a></li>
+            <li><a href="../index.html#about" data-nav-target="about">Trajectory</a></li>
+            <li><a href="../blog.html" data-nav-target="blog" aria-current="page">Blog</a></li>
+            <li><a href="../index.html#contact" data-nav-target="contact">SDE Internships</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="cmd-trigger" data-cmd-open aria-label="Open command palette">
+          <span class="cmd-trigger-label">Navigate</span>
+          <kbd>⌘K</kbd>
+        </button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <canvas id="bg-canvas"></canvas>
-  <div class="cursor"></div>
-  <div class="cursor-follower"></div>
-
-  <div class="post-container">
-    <a href="../blog.html" class="post-back">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-      BACK TO BLOG
+  <main id="article-main" tabindex="-1" class="article-container">
+    <a href="../blog.html" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 5l-7 7 7 7" />
+      </svg>
+      Back to Engineering Notes
     </a>
 
     <header class="post-header">
       <span class="post-tag">TRADING</span>
       <h1 class="post-title">Inside voltage-kalshi: Building a Kalshi BTC Volatility Bot</h1>
       <div class="post-meta">
-        <span>March 18, 2026</span>
+        <span>By Daniel Silva Perez</span>
+        <time datetime="2026-03-18">March 18, 2026</time>
         <span>9 min read</span>
       </div>
     </header>
@@ -101,7 +141,8 @@
         5-minute channels. The raw feed looks like this:
       </p>
 
-      <div class="code-block"><span class="code-comment">// Kraken WS subscription</span>
+      <div class="code-block-wrap" data-code-label="JSON · Kraken WebSocket Subscription">
+        <pre role="region" aria-label="Kraken WebSocket subscription JSON payload" tabindex="0"><code><span class="code-comment">// Kraken WS subscription</span>
 {
   <span class="code-string">"event"</span>: <span class="code-string">"subscribe"</span>,
   <span class="code-string">"pair"</span>: [<span class="code-string">"XBT/USD"</span>],
@@ -109,7 +150,8 @@
     <span class="code-string">"name"</span>: <span class="code-string">"ohlc"</span>,
     <span class="code-string">"interval"</span>: <span class="code-keyword">1</span>   <span class="code-comment">// 1-min candles</span>
   }
-}</div>
+}</code></pre>
+      </div>
 
       <p>
         The first engineering problem: WebSocket connections drop. Kraken will silently disconnect under load.
@@ -159,7 +201,8 @@
         that lagged features would miss.
       </p>
 
-      <div class="code-block"><span class="code-comment"># Patch sequence construction</span>
+      <div class="code-block-wrap" data-code-label="Python · Patchify Sequence Construction">
+        <pre role="region" aria-label="PatchTST sequence patching Python function" tabindex="0"><code><span class="code-comment"># Patch sequence construction</span>
 <span class="code-keyword">def</span> <span class="code-fn">patchify</span>(x, patch_len=16, stride=8):
     <span class="code-comment"># x: [batch, seq_len, features]</span>
     n_patches = (x.shape[1] - patch_len) // stride + 1
@@ -168,7 +211,8 @@
         <span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(n_patches)
     ], dim=1)
     <span class="code-comment"># patches: [batch, n_patches, patch_len * features]</span>
-    <span class="code-keyword">return</span> patches.flatten(2)</div>
+    <span class="code-keyword">return</span> patches.flatten(2)</code></pre>
+      </div>
 
       <p>
         I train PatchTST on 60-candle sequences (1 hour of 1-min data) predicting a binary volatility event
@@ -187,14 +231,16 @@
         Position sizing uses the Kelly criterion:
       </p>
 
-      <div class="code-block"><span class="code-comment">// Kelly fraction</span>
+      <div class="code-block-wrap" data-code-label="TypeScript · Fractional Kelly Position Sizing">
+        <pre role="region" aria-label="Fractional Kelly position sizing snippet" tabindex="0"><code><span class="code-comment">// Kelly fraction</span>
 <span class="code-keyword">const</span> kelly = (b * p - q) / b;
 <span class="code-comment">// b = net odds (contract payout ratio)</span>
 <span class="code-comment">// p = model's estimated P(win)</span>
 <span class="code-comment">// q = 1 - p</span>
 
 <span class="code-comment">// Use fractional Kelly (0.25x) to account for model uncertainty</span>
-<span class="code-keyword">const</span> position = bankroll * kelly * <span class="code-keyword">0.25</span>;</div>
+<span class="code-keyword">const</span> position = bankroll * kelly * <span class="code-keyword">0.25</span>;</code></pre>
+      </div>
 
       <p>
         Full Kelly is theoretically optimal but practically suicidal when your model is wrong. 0.25x Kelly
@@ -228,21 +274,82 @@
       </div>
 
       <div class="post-footer">
-        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
-          voltage-kalshi is open source
-        </span>
-        <a href="https://github.com/danielsilvaperez/voltage-kalshi" class="post-gh-link" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          VIEW ON GITHUB
+        <span class="filter-status">voltage-kalshi is open source on GitHub</span>
+        <a href="https://github.com/danielsilvaperez/voltage-kalshi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          View voltage-kalshi on GitHub
         </a>
       </div>
     </article>
-  </div>
 
-  <footer>
-    <p>&copy; <span id="copyright-year"></span> DANNY. BUILT WITH INTENT.</p>
+    <aside class="author-cta-card" aria-labelledby="author-cta-title">
+      <span class="section-eyebrow">ABOUT THE AUTHOR · SDE INTERNSHIP CANDIDATE</span>
+      <h2 id="author-cta-title">Daniel Silva Perez — Incoming FIU CS (Summer 2027)</h2>
+      <p>
+        I am starting my B.A. in Computer Science at Florida International University (FIU) in Summer 2027 after
+        completing foundational CS coursework at Miami Dade College (MDC). I am seeking tech-space Software
+        Development Engineer (SDE) internships on backend, distributed systems, infrastructure, and applied AI teams.
+      </p>
+      <div class="author-cta-actions">
+        <a
+          href="mailto:danielsp.dev@gmail.com?subject=SDE%20Internship%20Inquiry%20%E2%80%94%20Daniel%20Silva%20Perez"
+          class="btn btn-primary"
+          data-mailto-sde
+        >
+          Email About SDE Internships
+        </a>
+        <button type="button" class="btn btn-secondary" data-copy-email>
+          <span data-copy-label>Copy Email</span>
+        </button>
+        <a href="../index.html#projects" class="btn btn-ghost">Inspect All 5 Systems</a>
+        <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="copyright-year"></span> Daniel Silva Perez · SDE Internship Portfolio · FIU B.A. CS (Summer 2027).</p>
+      <div class="footer-links">
+        <a href="../index.html#projects">Workbench</a>
+        <a href="../index.html#sandbox">Sandbox</a>
+        <a href="../blog.html">Blog</a>
+        <a href="https://github.com/danielsilvaperez" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/daniel-silva-perez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
   </footer>
 
-  <script src="../blog.js"></script>
+  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-labelledby="cmd-title">
+    <div class="dialog-surface cmd-surface">
+      <div class="cmd-header">
+        <h2 id="cmd-title" class="cmd-title">Command Palette</h2>
+        <button type="button" class="dialog-close" id="cmd-close" aria-label="Close command palette">×</button>
+      </div>
+      <div class="cmd-search-wrap">
+        <label for="cmd-input" class="visually-hidden">Filter commands, projects, and build notes</label>
+        <input
+          id="cmd-input"
+          class="cmd-input"
+          type="text"
+          placeholder="Jump to project, sandbox, FIU timeline, or build note..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Command palette actions"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="../blog.js"></script>
 </body>
 </html>
