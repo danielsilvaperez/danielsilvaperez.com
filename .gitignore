@@ -3,3 +3,5 @@ CLAUDE.md
 .idea/
 .omx/
 .playwright-cli/
+.vercel
+.env*
